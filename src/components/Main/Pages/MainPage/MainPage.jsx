@@ -107,7 +107,7 @@ const MainPage = () => {
                 <MainPageFragment />
                 <MainPageMarket />
                 <MainPageProjects />
-                <MainPagePlatforms />
+                {/* <MainPagePlatforms /> */}
                 <MainPageForm />
                 <MainPageNews />
             </main>

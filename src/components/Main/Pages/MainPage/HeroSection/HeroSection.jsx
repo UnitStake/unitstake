@@ -57,21 +57,21 @@ const HeroSection = () => {
                             >
                                 Explore Projects
                             </button>
-                            <button
+                            {/* <button
                                 className={classes.heroSectionBtnPlatforms}
                                 onClick={() => navigate('/platforms')}
                             >
                                 View Platforms
-                            </button>
+                            </button> */}
                         </div>
                         <div className={classes.heroSectionLinks}>
-                            <NavLink
+                            {/* <NavLink
                                 to="/platforms"
                                 className={classes.heroSectionLink}
                             >
                                 <span>View All Platforms</span>
                                 {svgArrow}
-                            </NavLink>
+                            </NavLink> */}
                             <NavLink
                                 to="/for-asset-owners"
                                 className={classes.heroSectionLink}
