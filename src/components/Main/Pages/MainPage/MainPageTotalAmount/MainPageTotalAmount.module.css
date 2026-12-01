@@ -101,6 +101,7 @@
 }
 
 .digit {
+    position: relative;
     min-width: 76px;
     height: 112px;
     display: flex;
@@ -115,6 +116,101 @@
         #202024 50%,
         #1a1a1d 100%
     );
+    perspective: 400px;
+    --inner-radius: 13px;
+}
+
+/* split-flap: each tile is two halves plus two flaps that fold over them */
+.half {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50%;
+    overflow: hidden;
+    backface-visibility: hidden;
+}
+
+.half::before {
+    content: attr(data-ch);
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 200%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.top {
+    top: 0;
+    border-radius: var(--inner-radius) var(--inner-radius) 0 0;
+    transform-origin: 50% 100%;
+}
+
+.top::before {
+    top: 0;
+}
+
+.bottom {
+    bottom: 0;
+    border-radius: 0 0 var(--inner-radius) var(--inner-radius);
+    transform-origin: 50% 0;
+}
+
+.bottom::before {
+    bottom: 0;
+}
+
+.flapTop,
+.flapBottom {
+    z-index: 2;
+    will-change: transform;
+}
+
+.flapTop {
+    background: linear-gradient(180deg, #34343a 0%, #28282d 100%);
+}
+
+.flapBottom {
+    background: linear-gradient(180deg, #202024 0%, #1a1a1d 100%);
+    transform: rotateX(90deg);
+}
+
+/* the flap gets darker as it falls */
+.flapTop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: var(--shade, 0);
+}
+
+/* hinge line across the middle */
+.digit::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 3;
+}
+
+.comma::before {
+    content: attr(data-ch);
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 .totalAmountTxt {
@@ -199,5 +295,7 @@
         min-width: 22px;
         height: 36px;
         border-radius: 6px;
+        perspective: 150px;
+        --inner-radius: 5px;
     }
 }

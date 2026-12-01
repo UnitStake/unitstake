@@ -6,6 +6,7 @@ import {
     TABLE_ID_TOTAL_AMOUNT,
 } from '../../../../../lib/appwrite';
 import classes from './MainPageTotalAmount.module.css';
+import SplitFlapDigits from './SplitFlapDigits';
 
 const MainPageTotalAmount = () => {
     const navigate = useNavigate();
@@ -39,7 +40,6 @@ const MainPageTotalAmount = () => {
     }
 
     const formatted = new Intl.NumberFormat('en-US').format(totalAmount);
-    const chars = [...formatted];
 
     return (
         <section className={classes.mainPageTotalAmount}>
@@ -54,18 +54,7 @@ const MainPageTotalAmount = () => {
                 </div>
                 <div className={classes.mainPageTotalAmountValue}>
                     <span className={classes.totalAmountSymbol}>$</span>
-                    <span className={classes.totalAmount}>
-                        {chars.map((char, index) => (
-                            <span
-                                key={index}
-                                className={
-                                    char === ',' ? classes.comma : classes.digit
-                                }
-                            >
-                                {char}
-                            </span>
-                        ))}
-                    </span>
+                    <SplitFlapDigits text={formatted} />
                     <span className={classes.totalAmountSymbol}>+</span>
                 </div>
                 <div className={classes.totalAmountTxt}>
