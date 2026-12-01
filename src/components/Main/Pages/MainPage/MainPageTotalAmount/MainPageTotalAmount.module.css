@@ -116,73 +116,20 @@
         #202024 50%,
         #1a1a1d 100%
     );
-    perspective: 400px;
-    --inner-radius: 13px;
 }
 
-/* split-flap: each tile is two halves plus two flaps that fold over them */
-.half {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 50%;
-    overflow: hidden;
-    backface-visibility: hidden;
-}
-
-.half::before {
+.digit::before {
     content: attr(data-ch);
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 200%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    transition: color 0.25s;
 }
 
-.top {
-    top: 0;
-    border-radius: var(--inner-radius) var(--inner-radius) 0 0;
-    transform-origin: 50% 100%;
+/* leading zeros the number has not grown into yet */
+.digit.lead::before {
+    color: #ffffff26;
 }
 
-.top::before {
-    top: 0;
-}
-
-.bottom {
-    bottom: 0;
-    border-radius: 0 0 var(--inner-radius) var(--inner-radius);
-    transform-origin: 50% 0;
-}
-
-.bottom::before {
-    bottom: 0;
-}
-
-.flapTop,
-.flapBottom {
-    z-index: 2;
-    will-change: transform;
-}
-
-.flapTop {
-    background: linear-gradient(180deg, #34343a 0%, #28282d 100%);
-}
-
-.flapBottom {
-    background: linear-gradient(180deg, #202024 0%, #1a1a1d 100%);
-    transform: rotateX(90deg);
-}
-
-/* the flap gets darker as it falls */
-.flapTop::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: #000;
-    opacity: var(--shade, 0);
+.comma.lead::before {
+    color: #ffffff1f;
 }
 
 /* hinge line across the middle */
@@ -295,7 +242,5 @@
         min-width: 22px;
         height: 36px;
         border-radius: 6px;
-        perspective: 150px;
-        --inner-radius: 5px;
     }
 }
