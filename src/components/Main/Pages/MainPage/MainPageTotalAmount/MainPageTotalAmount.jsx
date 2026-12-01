@@ -6,7 +6,7 @@ import {
     TABLE_ID_TOTAL_AMOUNT,
 } from '../../../../../lib/appwrite';
 import classes from './MainPageTotalAmount.module.css';
-import SplitFlapDigits from './SplitFlapDigits';
+import CountUpDigits from './CountUpDigits';
 
 const MainPageTotalAmount = () => {
     const navigate = useNavigate();
@@ -54,7 +54,7 @@ const MainPageTotalAmount = () => {
                 </div>
                 <div className={classes.mainPageTotalAmountValue}>
                     <span className={classes.totalAmountSymbol}>$</span>
-                    <SplitFlapDigits text={formatted} />
+                    <CountUpDigits text={formatted} value={totalAmount} />
                     <span className={classes.totalAmountSymbol}>+</span>
                 </div>
                 <div className={classes.totalAmountTxt}>
