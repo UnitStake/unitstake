@@ -383,7 +383,7 @@ const OurPartnersPage = () => {
                     property="og:description"
                     content={
                         data.description ||
-                        'Navigate the market of tokenized assets and RWA tokenization with confidence. Discover verified platforms, fractional ownership opportunities, and real-time data in one place.'
+                        'Navigate the market of tokenized assets and RWA tokenization with confidence. Discover verified partners, fractional ownership opportunities, and real-time data in one place.'
                     }
                 />
                 <meta

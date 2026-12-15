@@ -27,7 +27,7 @@ const MainPageFragment = () => {
                                         <div
                                             className={classes.fakeBtnCircle}
                                         ></div>
-                                        <p>Compare Platforms</p>
+                                        <p>Compare Partners</p>
                                     </div>
                                 </div>
                                 <div className={classes.fakeBtn}>
@@ -83,7 +83,7 @@ const MainPageFragment = () => {
                                         <div
                                             className={classes.fakeBtnCircle}
                                         ></div>
-                                        <p>Submit Platform</p>
+                                        <p>Become a Partner</p>
                                     </div>
                                 </div>
                                 <div className={classes.fakeBtn}>
@@ -159,7 +159,7 @@ const MainPageFragment = () => {
                                         <div
                                             className={classes.fakeBtnCircle}
                                         ></div>
-                                        <p>Platform Reviews</p>
+                                        <p>Partner Reviews</p>
                                     </div>
                                 </div>
                                 <div className={classes.fakeBtn}>

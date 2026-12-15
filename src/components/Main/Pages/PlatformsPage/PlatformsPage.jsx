@@ -243,7 +243,7 @@ const PlatformsPage = () => {
     return (
         <>
             <Helmet>
-                <title>UnitStake Partners: Asset Tokenization Platforms</title>
+                <title>UnitStake Partners</title>
                 <meta
                     name="description"
                     content="UnitStake partners in RWA and real estate tokenization: tokenized asset volume, jurisdiction, investor type, asset classes and years operating."
@@ -254,7 +254,7 @@ const PlatformsPage = () => {
                 />
                 <meta
                     property="og:description"
-                    content="Navigate the market of tokenized assets and RWA tokenization with confidence. Discover verified platforms, fractional ownership opportunities, and real-time data in one place."
+                    content="Navigate the market of tokenized assets and RWA tokenization with confidence. Discover verified partners, fractional ownership opportunities, and real-time data in one place."
                 />
                 <meta
                     property="og:image"
