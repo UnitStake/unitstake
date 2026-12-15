@@ -275,7 +275,7 @@ const OurPartnersPage = () => {
                     <div key={index} className={classes.contentImageWrapper}>
                         <img
                             src={block.value}
-                            alt="Platform detail"
+                            alt="Partner detail"
                             className={classes.contentImage}
                         />
                     </div>
@@ -285,7 +285,7 @@ const OurPartnersPage = () => {
                     <div key={index} className={classes.contentImageWrapperTab}>
                         <img
                             src={block.value}
-                            alt="Platform detail"
+                            alt="Partner detail"
                             className={classes.contentImage}
                         />
                     </div>
@@ -295,7 +295,7 @@ const OurPartnersPage = () => {
                     <div key={index} className={classes.contentImageWrapperMob}>
                         <img
                             src={block.value}
-                            alt="Platform detail"
+                            alt="Partner detail"
                             className={classes.contentImage}
                         />
                     </div>
@@ -886,7 +886,7 @@ const OurPartnersPage = () => {
                             <div className={classes.teamHeader}>
                                 <h2>Team</h2>
                                 <p>
-                                    The platform team comprises experienced
+                                    The partner team comprises experienced
                                     professionals with expertise across multiple
                                     jurisdictions, contributing to governance,
                                     strategic direction, and day-to-day

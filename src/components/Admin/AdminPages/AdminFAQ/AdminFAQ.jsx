@@ -320,7 +320,7 @@ const AdminFAQ = () => {
                                     }
                                 >
                                     <option value="" disabled>
-                                        Choose Platform
+                                        Choose Partner
                                     </option>
                                     {platforms.map((p) => (
                                         <option key={p.$id} value={p.$id}>

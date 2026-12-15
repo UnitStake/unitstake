@@ -299,7 +299,7 @@ const AdminPlatformAdd = () => {
             navigate('/admin/platforms');
         } catch (error) {
             console.error('Error adding platform:', error);
-            alert(`Failed to add platform: ${error.message}`);
+            alert(`Failed to add partner: ${error.message}`);
         } finally {
             setIsSubmitting(false);
         }
@@ -336,12 +336,12 @@ const AdminPlatformAdd = () => {
                     onClick={() => navigate('/admin/platforms')}
                     disabled={isSubmitting}
                 >
-                    Back to Platforms
+                    Back to Partners
                 </button>
             </div>
             <form onSubmit={handleSubmit} className={classes.addPlatformForm}>
                 <h3 className={classes.addPlatformFormHeader}>
-                    Platform Identity
+                    Partner Identity
                 </h3>
                 <div className={classes.addPlatformFormIdentity}>
                     <div className={classes.addPlatformFormIdentityField}>
@@ -953,7 +953,7 @@ const AdminPlatformAdd = () => {
                         <div className={classes.addPlatformFormSwitchesBox}>
                             <div>
                                 <h6>Published</h6>
-                                <p>Show the platform on the platforms page</p>
+                                <p>Show the partner on the Partners page</p>
                             </div>
                             <label htmlFor="isPublished">
                                 <input

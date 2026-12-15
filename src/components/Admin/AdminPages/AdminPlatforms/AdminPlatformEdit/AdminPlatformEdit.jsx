@@ -126,7 +126,7 @@ const AdminPlatformEdit = () => {
                 }
             } catch (error) {
                 console.error('Error fetching platform data:', error);
-                alert('Failed to load platform data.');
+                alert('Failed to load partner data.');
                 navigate('/admin/platforms');
             } finally {
                 setIsLoading(false);
@@ -367,7 +367,7 @@ const AdminPlatformEdit = () => {
             navigate('/admin/platforms');
         } catch (error) {
             console.error('Error updating platform:', error);
-            alert(`Failed to update platform: ${error.message}`);
+            alert(`Failed to update partner: ${error.message}`);
         } finally {
             setIsSubmitting(false);
         }
@@ -399,7 +399,7 @@ const AdminPlatformEdit = () => {
     if (isLoading) {
         return (
             <div className={classes.adminPage}>
-                <h3>Loading platform data...</h3>
+                <h3>Loading partner data...</h3>
             </div>
         );
     }
@@ -412,12 +412,12 @@ const AdminPlatformEdit = () => {
                     onClick={() => navigate('/admin/platforms')}
                     disabled={isSubmitting}
                 >
-                    Back to Platforms
+                    Back to Partners
                 </button>
             </div>
             <form onSubmit={handleSubmit} className={classes.addPlatformForm}>
                 <h3 className={classes.addPlatformFormHeader}>
-                    Platform Identity
+                    Partner Identity
                 </h3>
                 <div className={classes.addPlatformFormIdentity}>
                     <div className={classes.addPlatformFormIdentityField}>
@@ -1069,7 +1069,7 @@ const AdminPlatformEdit = () => {
                         <div className={classes.addPlatformFormSwitchesBox}>
                             <div>
                                 <h6>Published</h6>
-                                <p>Show the platform on the platforms page</p>
+                                <p>Show the partner on the Partners page</p>
                             </div>
                             <label htmlFor="isPublished">
                                 <input

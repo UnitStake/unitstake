@@ -45,7 +45,7 @@ const MainPagePlatforms = () => {
                 <div className={classes.platformsHeader}>
                     <div className={classes.platformsHeaderTxt}>
                         <h2>Partners</h2>
-                        <p>RWA Platforms Across Asset Classes</p>
+                        <p>RWA Partners Across Asset Classes</p>
                     </div>
                     <button onClick={() => navigate('/partners')}>
                         View All Partners
@@ -95,12 +95,12 @@ const MainPagePlatforms = () => {
                                             {platform.image_url ? (
                                                 <img
                                                     src={platform.image_url}
-                                                    alt="platform image"
+                                                    alt="partner image"
                                                 />
                                             ) : (
                                                 <img
                                                     src={platformImgNone}
-                                                    alt="platform image"
+                                                    alt="partner image"
                                                 />
                                             )}
                                         </div>
@@ -198,7 +198,7 @@ const MainPagePlatforms = () => {
                         ))
                     ) : (
                         <p className={classes.noPlatforms}>
-                            No platforms available
+                            No partners available
                         </p>
                     )}
                 </div>

@@ -784,14 +784,14 @@ const ProjectPage = () => {
                                                             src={
                                                                 platform.image_url
                                                             }
-                                                            alt="platform logo"
+                                                            alt="partner logo"
                                                         />
                                                     ) : (
                                                         <img
                                                             src={
                                                                 platformImgNone
                                                             }
-                                                            alt="platform logo"
+                                                            alt="partner logo"
                                                         />
                                                     )}
                                                 </div>

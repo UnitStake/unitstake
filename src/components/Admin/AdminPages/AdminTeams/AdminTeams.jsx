@@ -51,7 +51,7 @@ const AdminTeams = () => {
             setPlatforms(platformsResponse.rows || []);
         } catch (error) {
             console.error('Error loading admin teams data:', error.message);
-            alert('Unable to load team or platform data.');
+            alert('Unable to load team or partner data.');
         } finally {
             setIsLoading(false);
         }
@@ -227,7 +227,7 @@ const AdminTeams = () => {
                                 required
                             >
                                 <option value="" disabled>
-                                    Select Platform
+                                    Select Partner
                                 </option>
                                 {platforms.map((plat) => (
                                     <option key={plat.$id} value={plat.$id}>
