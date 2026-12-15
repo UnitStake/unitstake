@@ -126,7 +126,10 @@ function App() {
                             path="categories"
                             element={<AdminCategories />}
                         />
-                        <Route path="partners" element={<AdminPartners />} />
+                        <Route
+                            path="service-providers"
+                            element={<AdminPartners />}
+                        />
                         <Route path="news" element={<AdminNews />} />
                         <Route path="academy" element={<AdminAcademy />} />
                         <Route path="faq" element={<AdminFAQ />} />

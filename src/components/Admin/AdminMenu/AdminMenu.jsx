@@ -9,7 +9,7 @@ const NAV_ITEMS = [
     { to: '/admin/platforms', label: 'Partners' },
     { to: '/admin/projects', label: 'Projects' },
     { to: '/admin/categories', label: 'Categories' },
-    { to: '/admin/partners', label: 'Service Providers' },
+    { to: '/admin/service-providers', label: 'Service Providers' },
     { to: '/admin/news', label: 'News & Articles' },
     { to: '/admin/academy', label: 'Academy' },
     { to: '/admin/faq', label: 'FAQ' },
