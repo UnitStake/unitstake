@@ -981,15 +981,26 @@
 }
 
 .draftBanner {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    padding: 12px 20px;
+    /* Pinned right under the fixed site header (Header.module.css). */
+    position: fixed;
+    top: 69px;
+    left: 0;
+    right: 0;
+    z-index: 49;
+    padding: 10px 20px;
     background-color: #ffcc00;
     color: #111;
     font-weight: 600;
     font-size: 15px;
     line-height: 22px;
     text-align: center;
-    border-bottom: 2px solid #111;
+    box-shadow: 0 2px 6px #00000033;
+}
+
+@media (max-width: 1100px) {
+    .draftBanner {
+        top: 55px;
+        font-size: 13px;
+        line-height: 18px;
+    }
 }
