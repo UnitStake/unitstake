@@ -54,6 +54,8 @@ const AdminPlatformEdit = () => {
     const [draggedIndex, setDraggedIndex] = useState(null);
 
     const [partnerPage, setPartnerPage] = useState(EMPTY_PARTNER_PAGE);
+
+    const [previewSlug, setPreviewSlug] = useState('');
     const [partnershipImageFile, setPartnershipImageFile] = useState(null);
 
     useEffect(() => {
@@ -95,6 +97,7 @@ const AdminPlatformEdit = () => {
                 setSelectedInvestorTypes(data.investor_type || []);
                 setPlatformCurrency(data.platform_currency || '');
                 setPartnerPage(partnerPageFromRow(data));
+                setPreviewSlug(data.slug || '');
 
                 if (data.jurisdiction) {
                     setJurisdiction(
@@ -350,10 +353,7 @@ const AdminPlatformEdit = () => {
                 filters: selectedTypes,
                 investor_type: selectedInvestorTypes,
                 platform_currency: platformCurrency,
-                ...(await partnerPageToRow(
-                    partnerPage,
-                    partnershipImageFile,
-                )),
+                ...(await partnerPageToRow(partnerPage, partnershipImageFile)),
             };
 
             await tablesDB.updateRow({
@@ -408,12 +408,25 @@ const AdminPlatformEdit = () => {
         <div className={classes.adminPage}>
             <div className={classes.AdminHeader}>
                 <h2>Edit Partner</h2>
-                <button
-                    onClick={() => navigate('/admin/partners')}
-                    disabled={isSubmitting}
-                >
-                    Back to Partners
-                </button>
+                <div className={classes.AdminHeaderActions}>
+                    {previewSlug && (
+                        <a
+                            className={classes.previewLink}
+                            href={`/partners/${previewSlug}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Opens the saved version of the page in a new tab"
+                        >
+                            Preview
+                        </a>
+                    )}
+                    <button
+                        onClick={() => navigate('/admin/partners')}
+                        disabled={isSubmitting}
+                    >
+                        Back to Partners
+                    </button>
+                </div>
             </div>
             <form onSubmit={handleSubmit} className={classes.addPlatformForm}>
                 <h3 className={classes.addPlatformFormHeader}>

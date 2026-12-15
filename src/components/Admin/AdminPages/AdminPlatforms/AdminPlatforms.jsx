@@ -119,7 +119,7 @@ const AdminPlatforms = () => {
                         <tr key={index}>
                             <td className={classes.platformListName}>
                                 <a
-                                    href={`/platforms/${platform.slug}`}
+                                    href={`/partners/${platform.slug}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
@@ -155,6 +155,15 @@ const AdminPlatforms = () => {
                                 {dateFormatter(platform.$createdAt)}
                             </td>
                             <td className={classes.platformsListActions}>
+                                <a
+                                    className={classes.platformsListPreview}
+                                    href={`/partners/${platform.slug}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    title="Open the partner page in a new tab"
+                                >
+                                    Preview
+                                </a>
                                 <button
                                     className={classes.platformsListEdit}
                                     onClick={() => editPlatform(platform.$id)}

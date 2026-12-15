@@ -470,3 +470,25 @@
 .investorType input {
     width: fit-content;
 }
+
+.AdminHeaderActions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.previewLink {
+    padding: 9px 16px;
+    border: 1px solid #d34329;
+    border-radius: 5px;
+    color: #d34329;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 19.5px;
+    text-decoration: none;
+    transition: 0.3s ease-in-out;
+}
+
+.previewLink:hover {
+    background-color: #d343291a;
+}

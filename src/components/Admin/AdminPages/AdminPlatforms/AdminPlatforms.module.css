@@ -244,3 +244,21 @@
 .adminMailsPaginationBtnPrev {
     transform: rotate(180deg);
 }
+
+.platformsListPreview {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 2px 8px;
+    border: 1px solid #3b82f6;
+    border-radius: 5px;
+    color: #3b82f6;
+    font-size: 12px;
+    line-height: 20px;
+    text-decoration: none;
+    vertical-align: middle;
+    transition: 0.3s ease-in-out;
+}
+
+.platformsListPreview:hover {
+    background-color: #3b82f61a;
+}
