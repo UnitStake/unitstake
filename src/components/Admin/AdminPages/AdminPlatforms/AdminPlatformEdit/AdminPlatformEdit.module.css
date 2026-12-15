@@ -492,3 +492,14 @@
 .previewLink:hover {
     background-color: #d343291a;
 }
+
+.AdminHeader .shareButton {
+    border: 1px solid #d34329;
+    background-color: transparent;
+    color: #d34329;
+    padding: 9px 16px;
+}
+
+.AdminHeader .shareButton:hover {
+    background-color: #d343291a;
+}

@@ -262,3 +262,32 @@
 .platformsListPreview:hover {
     background-color: #3b82f61a;
 }
+
+.platformsListActions .platformsListShare,
+.platformsListActions .platformsListReset {
+    margin-right: 8px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    line-height: 20px;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.platformsListActions .platformsListShare {
+    border: 1px solid #8b5cf6;
+    color: #8b5cf6;
+}
+
+.platformsListActions .platformsListShare:hover {
+    background-color: #8b5cf61a;
+}
+
+.platformsListActions .platformsListReset {
+    border: 1px solid #9ca3af;
+    color: #6b7280;
+}
+
+.platformsListActions .platformsListReset:hover {
+    background-color: #9ca3af1a;
+}

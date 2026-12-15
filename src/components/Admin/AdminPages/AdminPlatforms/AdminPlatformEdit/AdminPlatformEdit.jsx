@@ -15,6 +15,8 @@ import upLoadIcon from '../../../../../assets/images/icons/upload.svg';
 import imageIcon from '../../../../../assets/images/icons/imageIcon.svg';
 import deleteIcon from '../../../../../assets/images/icons/delete.svg';
 import removeIcon from '../../../../../assets/images/icons/remove.svg';
+import { copyShareLink, resetShareLink } from '../PartnerPageFields/shareLink';
+import ShareNotice from '../PartnerPageFields/ShareNotice';
 import PartnerPageFields from '../PartnerPageFields/PartnerPageFields';
 import {
     EMPTY_PARTNER_PAGE,
@@ -56,6 +58,15 @@ const AdminPlatformEdit = () => {
     const [partnerPage, setPartnerPage] = useState(EMPTY_PARTNER_PAGE);
 
     const [previewSlug, setPreviewSlug] = useState('');
+    const [shareToken, setShareToken] = useState('');
+    const [shareResult, setShareResult] = useState(null);
+
+    const applyShareResult = (result) => {
+        if (!result) return;
+        setShareToken(result.token);
+        setShareResult(result);
+        if (result.copied) setTimeout(() => setShareResult(null), 3000);
+    };
     const [partnershipImageFile, setPartnershipImageFile] = useState(null);
 
     useEffect(() => {
@@ -98,6 +109,7 @@ const AdminPlatformEdit = () => {
                 setPlatformCurrency(data.platform_currency || '');
                 setPartnerPage(partnerPageFromRow(data));
                 setPreviewSlug(data.slug || '');
+                setShareToken(data.preview_token || '');
 
                 if (data.jurisdiction) {
                     setJurisdiction(
@@ -420,6 +432,43 @@ const AdminPlatformEdit = () => {
                             Preview
                         </a>
                     )}
+                    {previewSlug && (
+                        <button
+                            type="button"
+                            className={classes.shareButton}
+                            onClick={async () =>
+                                applyShareResult(
+                                    await copyShareLink({
+                                        $id: platformId,
+                                        slug: previewSlug,
+                                        preview_token: shareToken,
+                                    }),
+                                )
+                            }
+                            title="Copy a secret link to this page for leads (works before publishing)"
+                        >
+                            Copy share link
+                        </button>
+                    )}
+                    {previewSlug && shareToken && (
+                        <button
+                            type="button"
+                            className={classes.shareButton}
+                            onClick={async () =>
+                                applyShareResult(
+                                    await resetShareLink({
+                                        $id: platformId,
+                                        slug: previewSlug,
+                                        preview_token: shareToken,
+                                    }),
+                                )
+                            }
+                            title="Create a new share link; the old one stops working"
+                        >
+                            Reset link
+                        </button>
+                    )}
+                    <ShareNotice result={shareResult} />
                     <button
                         onClick={() => navigate('/admin/partners')}
                         disabled={isSubmitting}
