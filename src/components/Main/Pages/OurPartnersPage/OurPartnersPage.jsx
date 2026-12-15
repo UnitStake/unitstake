@@ -17,6 +17,7 @@ import {
     foundSecondCurrencySymbol,
     formatAssetLabel,
 } from '../../../../utils/helpers';
+import { isRobot } from '../../../../utils/isRobot';
 
 import classes from './OurPartnersPage.module.css';
 
@@ -128,7 +129,12 @@ const OurPartnersPage = () => {
                 // everyone else goes to the list.
                 let mode = null;
                 if (!row.is_published) {
-                    if (isValidPreviewToken(previewToken, row.preview_token)) {
+                    // Robots never get the page by the secret link, so the
+                    // Hado SEO prerenderer cannot store the draft.
+                    if (
+                        !isRobot() &&
+                        isValidPreviewToken(previewToken, row.preview_token)
+                    ) {
                         mode = 'share';
                     } else {
                         try {
@@ -386,13 +392,13 @@ const OurPartnersPage = () => {
     const schemaData = {
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        '@id': `https://unitstake.com/partners/${data.slug}#organization`,
+        '@id': `https://unitstake.com/partners/${platformSlug}#organization`,
         name: data.name,
         description: data.description,
         url: data.platform_website,
         logo: data.logo,
         foundingDate: data.platform_age,
-        mainEntityOfPage: `https://unitstake.com/partners/${data.slug}`,
+        mainEntityOfPage: `https://unitstake.com/partners/${platformSlug}`,
     };
 
     return (
@@ -430,13 +436,13 @@ const OurPartnersPage = () => {
                 />
                 <meta
                     property="og:url"
-                    content={`https://unitstake.com/partners/${data.slug}`}
+                    content={`https://unitstake.com/partners/${platformSlug}`}
                 />
                 <meta property="og:type" content="website" />
                 <meta property="og:site_name" content="UnitStake" />
                 <link
                     rel="canonical"
-                    href={`https://unitstake.com/partners/${data.slug}`}
+                    href={`https://unitstake.com/partners/${platformSlug}`}
                 />
                 <script type="application/ld+json">
                     {JSON.stringify(schemaData)}
