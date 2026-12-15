@@ -7,6 +7,7 @@ import {
     TABLE_ID_PROJECTS,
     Query,
     TABLE_ID_TEAMS,
+    account,
 } from '../../../../lib/appwrite';
 import { Helmet } from 'react-helmet-async';
 import ExternalLink from '../../../ExternalLink/ExternalLink';
@@ -91,6 +92,7 @@ const OurPartnersPage = () => {
     const [projectsTotal, setProjectsTotal] = useState(0);
     const [team, setTeam] = useState([]);
     const [copied, setCopied] = useState(false);
+    const [isDraft, setIsDraft] = useState(false);
 
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [targetUrl, setTargetUrl] = useState('');
@@ -101,15 +103,25 @@ const OurPartnersPage = () => {
                 const response = await tablesDB.listRows({
                     databaseId: DATABASE_ID,
                     tableId: TABLE_ID_PLATFORMS,
-                    queries: [
-                        Query.equal('slug', platformSlug),
-                        Query.equal('is_published', true),
-                    ],
+                    queries: [Query.equal('slug', platformSlug)],
                 });
 
-                if (!response.rows.length) {
+                const row = response.rows[0];
+                if (!row) {
                     navigate('/partners', { replace: true });
                     return;
+                }
+
+                // An unpublished partner is shown only to someone signed in
+                // to the admin, as a draft preview; everyone else goes to the list.
+                const draft = !row.is_published;
+                if (draft) {
+                    try {
+                        await account.get();
+                    } catch {
+                        navigate('/partners', { replace: true });
+                        return;
+                    }
                 }
 
                 const responseProjects = await tablesDB.listRows({
@@ -129,7 +141,8 @@ const OurPartnersPage = () => {
                     queries: [Query.equal('platform_id', response.rows[0].$id)],
                 });
 
-                setData(response.rows[0]);
+                setIsDraft(draft);
+                setData(row);
                 setProjects(responseProjects.rows);
                 setProjectsTotal(responseProjects.total || 0);
                 setTeam(responseTeam.rows);
@@ -370,6 +383,7 @@ const OurPartnersPage = () => {
                 <title>
                     {data.name ? `${data.name} | UnitStake` : 'Partner Details'}
                 </title>
+                {isDraft && <meta name="robots" content="noindex, nofollow" />}
                 <meta
                     name="description"
                     content={
@@ -408,6 +422,11 @@ const OurPartnersPage = () => {
                     {JSON.stringify(schemaData)}
                 </script>
             </Helmet>
+            {isDraft && (
+                <div className={classes.draftBanner} role="status">
+                    Draft — not published. Only visible to admins
+                </div>
+            )}
             <main className={classes.platformPage}>
                 <section className={classes.info}>
                     <div className="wrapper">
