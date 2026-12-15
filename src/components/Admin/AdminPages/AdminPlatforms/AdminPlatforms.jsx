@@ -72,7 +72,7 @@ const AdminPlatforms = () => {
                 prevPlatforms.filter((platform) => platform.$id !== platformId),
             );
             setTotalCount((prev) => Math.max(0, prev - 1));
-            alert('Platform deleted successfully.');
+            alert('Partner deleted successfully.');
         } catch (error) {
             console.error('Error deleting platform:', error.message);
             alert('Failed to delete platform. Please try again.');
@@ -97,7 +97,7 @@ const AdminPlatforms = () => {
     return (
         <div className={classes.adminPage}>
             <div className={classes.AdminHeader}>
-                <h2>Platforms</h2>
+                <h2>Partners</h2>
                 <button onClick={() => navigate('/admin/platforms/add')}>
                     <img src={plusIcon} alt="plus" />
                     Add Platform
@@ -106,7 +106,7 @@ const AdminPlatforms = () => {
             <table className={classes.platformsList}>
                 <thead>
                     <tr>
-                        <th>Platform</th>
+                        <th>Partner</th>
                         <th>Asset Type</th>
                         <th>Assets</th>
                         <th>Published</th>

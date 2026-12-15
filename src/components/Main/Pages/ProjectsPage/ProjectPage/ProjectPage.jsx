@@ -765,7 +765,7 @@ const ProjectPage = () => {
                                     <div className={classes.platform}>
                                         <p>
                                             {data.platform_id
-                                                ? 'Platform'
+                                                ? 'Partner'
                                                 : 'Project website'}
                                         </p>
                                         {data.platform_id && (

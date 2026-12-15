@@ -78,8 +78,16 @@ const PlatformPage = () => {
                 const response = await tablesDB.listRows({
                     databaseId: DATABASE_ID,
                     tableId: TABLE_ID_PLATFORMS,
-                    queries: [Query.equal('slug', platformSlug)],
+                    queries: [
+                        Query.equal('slug', platformSlug),
+                        Query.equal('is_published', true),
+                    ],
                 });
+
+                if (!response.rows.length) {
+                    navigate('/partners', { replace: true });
+                    return;
+                }
 
                 const responseProjects = await tablesDB.listRows({
                     databaseId: DATABASE_ID,
@@ -103,8 +111,8 @@ const PlatformPage = () => {
                 setTeam(responseTeam.rows);
             } catch (error) {
                 console.error('Error fetching platform data:', error);
-                alert('Failed to load platform data.');
-                navigate('/platforms');
+                alert('Failed to load partner data.');
+                navigate('/partners');
             }
         };
         fetchPlatformData();
@@ -276,13 +284,13 @@ const PlatformPage = () => {
     const schemaData = {
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        '@id': `https://unitstake.com/platforms/${data.slug}#organization`,
+        '@id': `https://unitstake.com/partners/${data.slug}#organization`,
         name: data.name,
         description: data.description,
         url: data.platform_website,
         logo: data.logo,
         foundingDate: data.platform_age,
-        mainEntityOfPage: `https://unitstake.com/platforms/${data.slug}`,
+        mainEntityOfPage: `https://unitstake.com/partners/${data.slug}`,
     };
 
     return (
@@ -291,14 +299,14 @@ const PlatformPage = () => {
                 <title>
                     {data.name
                         ? `${data.name} | UnitStake`
-                        : 'Platform Details'}
+                        : 'Partner Details'}
                 </title>
                 <meta
                     name="description"
                     content={
                         data.description
                             ? data.description.slice(0, 160)
-                            : 'Platform overview and details.'
+                            : 'Partner overview and details.'
                     }
                 />
                 <meta property="og:title" content={data.name} />
@@ -319,13 +327,13 @@ const PlatformPage = () => {
                 />
                 <meta
                     property="og:url"
-                    content={`https://unitstake.com/platforms/${data.slug}`}
+                    content={`https://unitstake.com/partners/${data.slug}`}
                 />
                 <meta property="og:type" content="website" />
                 <meta property="og:site_name" content="UnitStake" />
                 <link
                     rel="canonical"
-                    href={`https://unitstake.com/platforms/${data.slug}`}
+                    href={`https://unitstake.com/partners/${data.slug}`}
                 />
                 <script type="application/ld+json">
                     {JSON.stringify(schemaData)}
@@ -466,7 +474,7 @@ const PlatformPage = () => {
                                             )
                                         }
                                     >
-                                        Visit Platform Website
+                                        Visit Partner Website
                                         {linkIcon}
                                     </a>
                                 </div>
@@ -508,7 +516,7 @@ const PlatformPage = () => {
                 {projects.length > 0 && (
                     <section className={classes.projects}>
                         <div className="wrapper">
-                            <h2>Projects on the Platform</h2>
+                            <h2>Partner Projects</h2>
                             <div className={classes.projectsContainer}>
                                 {projects.map((project, index) => (
                                     <div

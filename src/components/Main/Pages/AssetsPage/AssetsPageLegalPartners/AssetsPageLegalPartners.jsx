@@ -32,9 +32,9 @@ const AssetsPageLegalPartners = () => {
         <section className={`sectionMarginTop ${classes.partners}`}>
             <div className="wrapper">
                 <div className={classes.partnersHeader}>
-                    <h2>Legal Partners</h2>
+                    <h2>Legal Service Providers</h2>
                     <p>
-                        Legal partners supporting the structuring, regulatory
+                        Legal service providers supporting the structuring, regulatory
                         positioning, and compliance aspects of tokenized
                         projects across jurisdictions. Firms are presented based
                         on their experience in digital assets, securities
@@ -47,7 +47,7 @@ const AssetsPageLegalPartners = () => {
                             <div className={classes.partnerCardImg}>
                                 <div className={classes.partnerPosition}>
                                     <div className={classes.partnerNumber}>
-                                        Partner · 0{index + 1}
+                                        Provider · 0{index + 1}
                                     </div>
                                     <div className={classes.partnerVerified}>
                                         <div
@@ -59,7 +59,7 @@ const AssetsPageLegalPartners = () => {
                                 <div className={classes.partnerLogo}>
                                     <img
                                         src={item.image_url}
-                                        alt="partner logo"
+                                        alt="service provider logo"
                                     />
                                 </div>
                             </div>
@@ -74,7 +74,7 @@ const AssetsPageLegalPartners = () => {
                                 <div
                                     className={classes.projectsCardLinkBtn}
                                     onClick={() =>
-                                        navigate(`/partner/${item.$id}`)
+                                        navigate(`/service-providers/${item.$id}`)
                                     }
                                 >
                                     <p>Learn More</p>

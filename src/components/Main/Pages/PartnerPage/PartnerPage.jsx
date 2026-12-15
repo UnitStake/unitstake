@@ -67,7 +67,7 @@ const PartnerPage = () => {
                                 <div className={classes.partnerImage}>
                                     <img
                                         src={partner.image_url}
-                                        alt="Partner logo"
+                                        alt="Service provider logo"
                                     />
                                 </div>
                             )}

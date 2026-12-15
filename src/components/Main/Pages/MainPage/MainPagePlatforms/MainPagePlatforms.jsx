@@ -44,11 +44,11 @@ const MainPagePlatforms = () => {
             <div className="wrapper">
                 <div className={classes.platformsHeader}>
                     <div className={classes.platformsHeaderTxt}>
-                        <h2>Platforms</h2>
+                        <h2>Partners</h2>
                         <p>RWA Platforms Across Asset Classes</p>
                     </div>
-                    <button onClick={() => navigate('/platforms')}>
-                        View All Platforms
+                    <button onClick={() => navigate('/partners')}>
+                        View All Partners
                         <svg
                             width="19"
                             height="19"
@@ -80,7 +80,7 @@ const MainPagePlatforms = () => {
                                 key={platform.$id}
                                 className={classes.platformCard}
                                 onClick={() =>
-                                    navigate(`/platforms/${platform.slug}`)
+                                    navigate(`/partners/${platform.slug}`)
                                 }
                             >
                                 <div className={classes.platformCardInfo}>
@@ -164,11 +164,11 @@ const MainPagePlatforms = () => {
                                             }
                                             onClick={() =>
                                                 navigate(
-                                                    `/platforms/${platform.slug}`,
+                                                    `/partners/${platform.slug}`,
                                                 )
                                             }
                                         >
-                                            <p>Open Platform</p>
+                                            <p>View Partner</p>
                                             <svg
                                                 width="16"
                                                 height="17"
@@ -205,8 +205,8 @@ const MainPagePlatforms = () => {
                 <div
                     className={`${classes.platformsHeader} ${classes.platformsHeaderMobile}`}
                 >
-                    <button onClick={() => navigate('/platforms')}>
-                        View All Platforms
+                    <button onClick={() => navigate('/partners')}>
+                        View All Partners
                         <svg
                             width="19"
                             height="19"

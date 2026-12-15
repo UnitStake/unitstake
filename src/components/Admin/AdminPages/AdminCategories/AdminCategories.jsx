@@ -591,7 +591,7 @@ const AdminCategories = () => {
             </div>
             <div className={classes.adminCategories}>
                 <div className={classes.adminCategoriesContainer}>
-                    <h3>Platforms</h3>
+                    <h3>Partners</h3>
 
                     <form
                         onSubmit={handleAddPlatform}
@@ -959,7 +959,7 @@ const AdminCategories = () => {
                 </div>
 
                 <div className={classes.adminCategoriesContainer}>
-                    <h3>Partners</h3>
+                    <h3>Service Providers</h3>
 
                     <form
                         onSubmit={handleAddPartner}
