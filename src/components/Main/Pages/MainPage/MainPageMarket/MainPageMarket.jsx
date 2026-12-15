@@ -13,7 +13,7 @@ const tbabsData = [
         header: 'Tokenized Asset Projects',
         paragraph:
             'Explore structured project overviews designed to support independent understanding and comparison.',
-        fackeBtns: ['Location', 'Ownership Model', 'Platform', 'Asset Type'],
+        fackeBtns: ['Location', 'Ownership Model', 'Partner', 'Asset Type'],
         img: tabPic1,
         btnName: 'View projects',
         btnLink: '/projects',
@@ -24,7 +24,7 @@ const tbabsData = [
         header: 'Insights & Market Perspectives',
         paragraph:
             'Understand the key trends, models, and developments shaping tokenized real-world assets.',
-        fackeBtns: ['Location', 'Structure', 'Platform', 'Asset Type'],
+        fackeBtns: ['Location', 'Structure', 'Partner', 'Asset Type'],
         img: tabPic2,
         btnName: 'View Insights',
         btnLink: '/insights',
@@ -35,7 +35,7 @@ const tbabsData = [
         header: 'Ecosystem Participants',
         paragraph:
             'The key roles shaping tokenized assets - from infrastructure and legal structuring to market positioning.',
-        fackeBtns: ['Location', 'Structure', 'Platform', 'Asset Type'],
+        fackeBtns: ['Location', 'Structure', 'Partner', 'Asset Type'],
         img: tabPic3,
         btnName: 'View Ecosystem',
         btnLink: '/for-asset-owners',

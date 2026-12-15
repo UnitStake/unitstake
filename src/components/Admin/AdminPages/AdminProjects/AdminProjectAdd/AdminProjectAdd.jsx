@@ -439,7 +439,7 @@ const AdminProjectAdd = () => {
                             value={platformId}
                             onChange={(e) => setPlatformId(e.target.value)}
                         >
-                            <option value="">Select a platform</option>
+                            <option value="">Select a partner</option>
                             {platformsList.map((plat) => (
                                 <option key={plat.$id} value={plat.$id}>
                                     {plat.name}

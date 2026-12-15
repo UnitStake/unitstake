@@ -44,7 +44,7 @@ const AdminPlatforms = () => {
                 setTotalCount(response.total);
             } catch (error) {
                 console.error('Error loading platforms:', error.message);
-                alert('Failed to load platforms data.');
+                alert('Failed to load partners data.');
                 navigate('/admin');
             }
         };
@@ -58,7 +58,7 @@ const AdminPlatforms = () => {
 
     const deletePlatform = async (platformId) => {
         const confirmDelete = window.confirm(
-            'Are you sure you want to delete this platform?',
+            'Are you sure you want to delete this partner?',
         );
         if (!confirmDelete) return;
 
@@ -75,7 +75,7 @@ const AdminPlatforms = () => {
             alert('Partner deleted successfully.');
         } catch (error) {
             console.error('Error deleting platform:', error.message);
-            alert('Failed to delete platform. Please try again.');
+            alert('Failed to delete partner. Please try again.');
         }
     };
 
@@ -100,7 +100,7 @@ const AdminPlatforms = () => {
                 <h2>Partners</h2>
                 <button onClick={() => navigate('/admin/platforms/add')}>
                     <img src={plusIcon} alt="plus" />
-                    Add Platform
+                    Add Partner
                 </button>
             </div>
             <table className={classes.platformsList}>
@@ -175,7 +175,7 @@ const AdminPlatforms = () => {
             {totalPages > 1 && (
                 <div className={classes.adminMailsPagination}>
                     <h4 className={classes.adminMailsPaginationInfo}>
-                        Showing {currentPage} of {totalPages} platforms
+                        Showing {currentPage} of {totalPages} partners
                     </h4>
                     <div className={classes.adminMailsPaginationBtns}>
                         <button
