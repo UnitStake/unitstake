@@ -384,7 +384,7 @@ const AdminPartners = () => {
                     rowId: ID.unique(),
                     data: data,
                 });
-                alert('Partner successfully added!');
+                alert('Service provider successfully added!');
             }
 
             setIsFormOpen(false);
@@ -410,16 +410,16 @@ const AdminPartners = () => {
             {isFormOpen ? (
                 <div className={classes.AdminHeader}>
                     <h2>
-                        {editingPartnerId ? 'Edit Partner' : 'Add New Partner'}
+                        {editingPartnerId ? 'Edit Service Provider' : 'Add New Service Provider'}
                     </h2>
-                    <button onClick={handleCancel}>Back to Partners</button>
+                    <button onClick={handleCancel}>Back to Service Providers</button>
                 </div>
             ) : (
                 <div className={classes.AdminHeader}>
-                    <h2>Partners</h2>
+                    <h2>Service Providers</h2>
                     <button onClick={handleAddClick}>
                         <img src={plusIcon} alt="plus" />
-                        Add Partner
+                        Add Service Provider
                     </button>
                 </div>
             )}
@@ -429,11 +429,11 @@ const AdminPartners = () => {
                     className={classes.addPlatformForm}
                 >
                     <h3 className={classes.addPlatformFormHeader}>
-                        {editingPartnerId ? 'Edit Partner' : 'Add New Partner'}
+                        {editingPartnerId ? 'Edit Service Provider' : 'Add New Service Provider'}
                     </h3>
                     <div className={classes.addPlatformFormIdentity}>
                         <div className={classes.addPlatformFormIdentityField}>
-                            <label htmlFor="partnerName">Partner Name</label>
+                            <label htmlFor="partnerName">Service Provider Name</label>
                             <input
                                 type="text"
                                 id="partnerName"
@@ -470,7 +470,7 @@ const AdminPartners = () => {
                             />
                         </div>
                         <div className={classes.addPlatformFormIdentityField}>
-                            <label htmlFor="partnerEmail">Partner Email</label>
+                            <label htmlFor="partnerEmail">Service Provider Email</label>
                             <input
                                 type="email"
                                 id="partnerEmail"
@@ -482,7 +482,7 @@ const AdminPartners = () => {
 
                         <div className={classes.addPlatformFormIdentityField}>
                             <label htmlFor="partnerUrl">
-                                Partner Website URL
+                                Service Provider Website URL
                             </label>
                             <input
                                 type="text"
@@ -514,7 +514,7 @@ const AdminPartners = () => {
                         </div>
                         <div className={classes.addPlatformFormIdentityField}>
                             <label htmlFor="partnerCategory">
-                                Partner Category
+                                Service Provider Category
                             </label>
                             <select
                                 id="partnerCategory"
@@ -940,7 +940,7 @@ const AdminPartners = () => {
 
             {!isFormOpen && (
                 <div className={classes.adminPartners}>
-                    <h3>Partners List</h3>
+                    <h3>Service Providers List</h3>
                     <div className={classes.adminPartnersContaner}>
                         {partners.length === 0 ? (
                             <p className={classes.addPlatformFormHeader}>

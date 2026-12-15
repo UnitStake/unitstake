@@ -215,10 +215,10 @@ const AdminFAQ = () => {
         const labels = {
             assets_owners: 'For Assets Owners',
             about_us: 'About us',
-            platform: 'Platform',
+            platform: 'Partner',
             project: 'Project',
             news: 'News & Articles',
-            partner: 'Partners',
+            partner: 'Service Providers',
         };
         return labels[type] || type;
     };
@@ -228,7 +228,7 @@ const AdminFAQ = () => {
 
         if (faqGroup.page_type === 'platform') {
             const found = platforms.find((p) => p.$id === faqGroup.related_id);
-            return found ? `${found.name}` : 'Platform Not Found';
+            return found ? `${found.name}` : 'Partner Not Found';
         }
         if (faqGroup.page_type === 'project') {
             const found = projects.find((p) => p.$id === faqGroup.related_id);
@@ -240,7 +240,7 @@ const AdminFAQ = () => {
         }
         if (faqGroup.page_type === 'partner') {
             const found = partners.find((p) => p.$id === faqGroup.related_id);
-            return found ? `${found.name}` : 'Partner Not Found';
+            return found ? `${found.name}` : 'Service Provider Not Found';
         }
         return '';
     };
@@ -298,10 +298,10 @@ const AdminFAQ = () => {
                                     For Assets Owners
                                 </option>
                                 <option value="about_us">About us</option>
-                                <option value="platform">Platform</option>
+                                <option value="platform">Partner</option>
                                 <option value="project">Project</option>
                                 <option value="news">News & Articles</option>
-                                <option value="partner">Partners</option>
+                                <option value="partner">Service Providers</option>
                             </select>
                         </div>
 
@@ -310,7 +310,7 @@ const AdminFAQ = () => {
                                 className={classes.addPlatformFormIdentityField}
                             >
                                 <label htmlFor="relatedPlatform">
-                                    Select Specific Platform
+                                    Select Specific Partner
                                 </label>
                                 <select
                                     id="relatedPlatform"
@@ -390,7 +390,7 @@ const AdminFAQ = () => {
                                 className={classes.addPlatformFormIdentityField}
                             >
                                 <label htmlFor="relatedPartner">
-                                    Select Specific Partner
+                                    Select Specific Service Provider
                                 </label>
                                 <select
                                     id="relatedPartner"

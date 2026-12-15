@@ -349,7 +349,7 @@ const AdminPlatformEdit = () => {
                 data: data,
             });
 
-            alert('Platform updated successfully!');
+            alert('Partner updated successfully!');
             navigate('/admin/platforms');
         } catch (error) {
             console.error('Error updating platform:', error);
@@ -393,7 +393,7 @@ const AdminPlatformEdit = () => {
     return (
         <div className={classes.adminPage}>
             <div className={classes.AdminHeader}>
-                <h2>Edit Platform</h2>
+                <h2>Edit Partner</h2>
                 <button
                     onClick={() => navigate('/admin/platforms')}
                     disabled={isSubmitting}
@@ -407,7 +407,7 @@ const AdminPlatformEdit = () => {
                 </h3>
                 <div className={classes.addPlatformFormIdentity}>
                     <div className={classes.addPlatformFormIdentityField}>
-                        <label htmlFor="platformName">Platform Name</label>
+                        <label htmlFor="platformName">Partner Name</label>
                         <input
                             type="text"
                             id="platformName"
@@ -497,7 +497,7 @@ const AdminPlatformEdit = () => {
                     </div>
                     <div className={classes.addPlatformFormIdentityField}>
                         <label htmlFor="relatedPlatform">
-                            Platform Currency (USD, EUR, GBP...)
+                            Partner Currency (USD, EUR, GBP...)
                         </label>
                         <select
                             id="relatedPlatform"
@@ -571,7 +571,7 @@ const AdminPlatformEdit = () => {
                         <input
                             type="text"
                             id="platformUrl"
-                            placeholder="Platform Website URL"
+                            placeholder="Partner Website URL"
                             value={platformWebsite}
                             onChange={(e) => setPlatformWebsite(e.target.value)}
                         />

@@ -1,4 +1,9 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import {
+    BrowserRouter as Router,
+    Routes,
+    Route,
+    Navigate,
+} from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Main from './components/Main/Main';
 import Admin from './components/Admin/Admin';
@@ -24,7 +29,6 @@ import AboutUsPage from './components/Main/Pages/AboutUsPage/AboutUsPage';
 import VerifiedPage from './components/Main/Pages/VerifiedPage/VerifiedPage';
 import PlatformsPage from './components/Main/Pages/PlatformsPage/PlatformsPage';
 import ProjectsPage from './components/Main/Pages/ProjectsPage/ProjectsPage';
-import PlatformPage from './components/Main/Pages/PlatformsPage/PlatformPage/PlatformPage';
 import ProjectPage from './components/Main/Pages/ProjectsPage/ProjectPage/ProjectPage';
 import InsightsPage from './components/Main/Pages/InsightsPage/InsightsPage';
 import Article from './components/Main/Pages/InsightsPage/Article/Article';
@@ -37,7 +41,11 @@ import ContactUs from './components/Main/Pages/ContactUs/ContactUs';
 import NotFound from './components/Main/Pages/NotFound/NotFound';
 import CookieConsent from './components/CookieConsent/CookieConsent';
 import HubSpotTracker from './components/HubSpotTracker/HubSpotTracker';
-import OurPartnersPage from './components/Main/Pages/OurPartnersPage/OurPartnersPage';
+import {
+    PartnerRoute,
+    OldPlatformRedirect,
+    OldServiceProviderRedirect,
+} from './components/Main/Pages/PartnerRoute/PartnerRoute';
 
 import './App.css';
 
@@ -52,10 +60,15 @@ function App() {
                         <Route index element={<MainPage />} />
                         <Route path="projects" element={<ProjectsPage />} />
                         <Route path="projects/:id" element={<ProjectPage />} />
-                        <Route path="platforms" element={<PlatformsPage />} />
+                        <Route path="partners" element={<PlatformsPage />} />
+                        <Route path="partners/:id" element={<PartnerRoute />} />
+                        <Route
+                            path="platforms"
+                            element={<OldPlatformRedirect />}
+                        />
                         <Route
                             path="platforms/:id"
-                            element={<PlatformPage />}
+                            element={<OldPlatformRedirect />}
                         />
                         <Route
                             path="for-asset-owners"
@@ -63,9 +76,21 @@ function App() {
                         />
                         <Route
                             path="our-partners"
-                            element={<OurPartnersPage />}
+                            element={
+                                <Navigate
+                                    to="/partners/brickken-partners"
+                                    replace
+                                />
+                            }
                         />
-                        <Route path="partner/:id" element={<PartnerPage />} />
+                        <Route
+                            path="service-providers/:id"
+                            element={<PartnerPage />}
+                        />
+                        <Route
+                            path="partner/:id"
+                            element={<OldServiceProviderRedirect />}
+                        />
                         <Route path="insights" element={<InsightsPage />} />
                         <Route path="insights/:id" element={<Article />} />
                         <Route path="academy" element={<Academy />} />

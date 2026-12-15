@@ -431,7 +431,7 @@ const AdminProjectAdd = () => {
 
                     <div className={classes.addPlatformFormIdentityField}>
                         <label htmlFor="relatedPlatform">
-                            Belongs to Platform
+                            Belongs to Partner
                         </label>
                         <select
                             id="relatedPlatform"

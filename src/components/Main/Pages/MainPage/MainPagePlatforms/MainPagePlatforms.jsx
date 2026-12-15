@@ -47,7 +47,7 @@ const MainPagePlatforms = () => {
                         <h2>Platforms</h2>
                         <p>RWA Platforms Across Asset Classes</p>
                     </div>
-                    <button onClick={() => navigate('/platforms')}>
+                    <button onClick={() => navigate('/partners')}>
                         View All Platforms
                         <svg
                             width="19"
@@ -80,7 +80,7 @@ const MainPagePlatforms = () => {
                                 key={platform.$id}
                                 className={classes.platformCard}
                                 onClick={() =>
-                                    navigate(`/platforms/${platform.slug}`)
+                                    navigate(`/partners/${platform.slug}`)
                                 }
                             >
                                 <div className={classes.platformCardInfo}>
@@ -164,7 +164,7 @@ const MainPagePlatforms = () => {
                                             }
                                             onClick={() =>
                                                 navigate(
-                                                    `/platforms/${platform.slug}`,
+                                                    `/partners/${platform.slug}`,
                                                 )
                                             }
                                         >
@@ -205,7 +205,7 @@ const MainPagePlatforms = () => {
                 <div
                     className={`${classes.platformsHeader} ${classes.platformsHeaderMobile}`}
                 >
-                    <button onClick={() => navigate('/platforms')}>
+                    <button onClick={() => navigate('/partners')}>
                         View All Platforms
                         <svg
                             width="19"

@@ -1,4 +1,26 @@
 {
+    "redirects": [
+        {
+            "source": "/platforms",
+            "destination": "/partners",
+            "statusCode": 301
+        },
+        {
+            "source": "/platforms/:slug",
+            "destination": "/partners/:slug",
+            "statusCode": 301
+        },
+        {
+            "source": "/our-partners",
+            "destination": "/partners/brickken-partners",
+            "statusCode": 301
+        },
+        {
+            "source": "/partner/:id",
+            "destination": "/service-providers/:id",
+            "statusCode": 301
+        }
+    ],
     "rewrites": [
         {
             "source": "/sitemap.xml",

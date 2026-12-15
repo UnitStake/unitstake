@@ -243,10 +243,10 @@ const PlatformsPage = () => {
     return (
         <>
             <Helmet>
-                <title>Asset Tokenization Platforms Compared | UnitStake</title>
+                <title>UnitStake Partners: Asset Tokenization Platforms</title>
                 <meta
                     name="description"
-                    content="Compare RWA and real estate tokenization platforms side by side: tokenized asset volume, jurisdiction, investor type, asset classes and years operating."
+                    content="UnitStake partners in RWA and real estate tokenization: tokenized asset volume, jurisdiction, investor type, asset classes and years operating."
                 />
                 <meta
                     property="og:title"
@@ -262,16 +262,16 @@ const PlatformsPage = () => {
                 />
                 <meta
                     property="og:url"
-                    content="https://unitstake.com/platforms"
+                    content="https://unitstake.com/partners"
                 />
                 <meta property="og:type" content="website" />
                 <meta property="og:site_name" content="UnitStake" />
-                <link rel="canonical" href="https://unitstake.com/platforms" />
+                <link rel="canonical" href="https://unitstake.com/partners" />
             </Helmet>
             <main className={classes.platformsPage}>
                 <section className={classes.header}>
                     <div className="wrapper">
-                        <h2>Platforms</h2>
+                        <h2>Partners</h2>
                         <p>
                             Explore platforms across real-world assets,
                             tokenized products
@@ -541,7 +541,7 @@ const PlatformsPage = () => {
                                                 className={classes.platformCard}
                                                 onClick={() =>
                                                     navigate(
-                                                        `/platforms/${platform.slug}`,
+                                                        `/partners/${platform.slug}`,
                                                     )
                                                 }
                                             >
@@ -565,7 +565,7 @@ const PlatformsPage = () => {
                                                                     platform.image_url ||
                                                                     platformImgNone
                                                                 }
-                                                                alt="platform image"
+                                                                alt="partner logo"
                                                             />
                                                         </div>
                                                         <div
@@ -651,11 +651,11 @@ const PlatformsPage = () => {
                                                             }
                                                             onClick={() =>
                                                                 navigate(
-                                                                    `/platforms/${platform.slug}`,
+                                                                    `/partners/${platform.slug}`,
                                                                 )
                                                             }
                                                         >
-                                                            <p>Open Platform</p>
+                                                            <p>View Partner</p>
                                                             <svg
                                                                 width="16"
                                                                 height="17"
@@ -685,7 +685,7 @@ const PlatformsPage = () => {
                                         ))
                                     ) : (
                                         <p className={classes.noPlatforms}>
-                                            No platforms available
+                                            No partners available
                                         </p>
                                     )}
                                 </div>

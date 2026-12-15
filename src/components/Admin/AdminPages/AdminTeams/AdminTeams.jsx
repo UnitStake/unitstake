@@ -219,7 +219,7 @@ const AdminTeams = () => {
                             />
                         </div>
                         <div className={classes.addPlatformFormIdentityField}>
-                            <label htmlFor="memberPlatform">Platform</label>
+                            <label htmlFor="memberPlatform">Partner</label>
                             <select
                                 id="memberPlatform"
                                 value={platformId}

@@ -283,7 +283,7 @@ const AdminPlatformAdd = () => {
                 data: data,
             });
 
-            alert('Platform added successfully!');
+            alert('Partner added successfully!');
             navigate('/admin/platforms');
         } catch (error) {
             console.error('Error adding platform:', error);
@@ -319,7 +319,7 @@ const AdminPlatformAdd = () => {
     return (
         <div className={classes.adminPage}>
             <div className={classes.AdminHeader}>
-                <h2>Add Platform</h2>
+                <h2>Add Partner</h2>
                 <button
                     onClick={() => navigate('/admin/platforms')}
                     disabled={isSubmitting}
@@ -333,7 +333,7 @@ const AdminPlatformAdd = () => {
                 </h3>
                 <div className={classes.addPlatformFormIdentity}>
                     <div className={classes.addPlatformFormIdentityField}>
-                        <label htmlFor="platformName">Platform Name</label>
+                        <label htmlFor="platformName">Partner Name</label>
                         <input
                             type="text"
                             id="platformName"
@@ -425,7 +425,7 @@ const AdminPlatformAdd = () => {
                     </div>
                     <div className={classes.addPlatformFormIdentityField}>
                         <label htmlFor="relatedPlatform">
-                            Platform Currency (USD, EUR, GBP...)
+                            Partner Currency (USD, EUR, GBP...)
                         </label>
                         <select
                             id="relatedPlatform"
@@ -500,7 +500,7 @@ const AdminPlatformAdd = () => {
                         <input
                             type="text"
                             id="platformUrl"
-                            placeholder="Platform Website URL"
+                            placeholder="Partner Website URL"
                             value={platformWebsite}
                             onChange={(e) => setPlatformWebsite(e.target.value)}
                         />
@@ -953,7 +953,7 @@ const AdminPlatformAdd = () => {
                     className={classes.submitBtn}
                     disabled={isSubmitting}
                 >
-                    {isSubmitting ? 'Creating...' : 'Create Platform'}
+                    {isSubmitting ? 'Creating...' : 'Create Partner'}
                 </button>
             </form>
         </div>

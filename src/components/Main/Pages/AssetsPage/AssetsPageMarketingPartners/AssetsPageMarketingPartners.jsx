@@ -35,10 +35,10 @@ const AssetsPageMarketingPartners = () => {
         <section className={`sectionMarginTop ${classes.partners}`}>
             <div className="wrapper">
                 <div className={classes.partnersHeader}>
-                    <h2>Marketing Partners</h2>
+                    <h2>Marketing Service Providers</h2>
                     <p>
-                        Selected partners specialising in the positioning,
-                        packaging, and growth of tokenized projects. Partners
+                        Selected service providers specialising in the positioning,
+                        packaging, and growth of tokenized projects. Providers
                         are presented based on their experience in structuring
                         investor journeys, building market-ready narratives, and
                         supporting projects across key growth stages.
@@ -50,7 +50,7 @@ const AssetsPageMarketingPartners = () => {
                             <div className={classes.partnerCardImg}>
                                 <div className={classes.partnerPosition}>
                                     <div className={classes.partnerNumber}>
-                                        Partner · 0{index + 1}
+                                        Provider · 0{index + 1}
                                     </div>
                                     <div className={classes.partnerVerified}>
                                         <div
@@ -62,7 +62,7 @@ const AssetsPageMarketingPartners = () => {
                                 <div className={classes.partnerLogo}>
                                     <img
                                         src={item.image_url}
-                                        alt="partner logo"
+                                        alt="service provider logo"
                                     />
                                 </div>
                             </div>
@@ -77,7 +77,7 @@ const AssetsPageMarketingPartners = () => {
                                 <div
                                     className={classes.projectsCardLinkBtn}
                                     onClick={() =>
-                                        navigate(`/partner/${item.$id}`)
+                                        navigate(`/service-providers/${item.$id}`)
                                     }
                                 >
                                     <p>Learn More</p>

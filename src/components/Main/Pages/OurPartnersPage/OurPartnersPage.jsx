@@ -125,7 +125,7 @@ const core = [
 ];
 
 const OurPartnersPage = () => {
-    const platformSlug = 'brickken-partners';
+    const { id: platformSlug } = useParams();
     const navigate = useNavigate();
 
     const [data, setData] = useState({});
@@ -167,8 +167,8 @@ const OurPartnersPage = () => {
                 setTeam(responseTeam.rows);
             } catch (error) {
                 console.error('Error fetching platform data:', error);
-                alert('Failed to load platform data.');
-                navigate('/platforms');
+                alert('Failed to load partner data.');
+                navigate('/partners');
             }
         };
         fetchPlatformData();
@@ -340,13 +340,13 @@ const OurPartnersPage = () => {
     const schemaData = {
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        '@id': `https://unitstake.com/platforms/${data.slug}#organization`,
+        '@id': `https://unitstake.com/partners/${data.slug}#organization`,
         name: data.name,
         description: data.description,
         url: data.platform_website,
         logo: data.logo,
         foundingDate: data.platform_age,
-        mainEntityOfPage: `https://unitstake.com/platforms/${data.slug}`,
+        mainEntityOfPage: `https://unitstake.com/partners/${data.slug}`,
     };
 
     return (
@@ -355,14 +355,14 @@ const OurPartnersPage = () => {
                 <title>
                     {data.name
                         ? `${data.name} | UnitStake`
-                        : 'Platform Details'}
+                        : 'Partner Details'}
                 </title>
                 <meta
                     name="description"
                     content={
                         data.description
                             ? data.description.slice(0, 160)
-                            : 'Platform overview and details.'
+                            : 'Partner overview and details.'
                     }
                 />
                 <meta property="og:title" content={data.name} />
@@ -383,13 +383,13 @@ const OurPartnersPage = () => {
                 />
                 <meta
                     property="og:url"
-                    content={`https://unitstake.com/platforms/${data.slug}`}
+                    content={`https://unitstake.com/partners/${data.slug}`}
                 />
                 <meta property="og:type" content="website" />
                 <meta property="og:site_name" content="UnitStake" />
                 <link
                     rel="canonical"
-                    href={`https://unitstake.com/platforms/${data.slug}`}
+                    href={`https://unitstake.com/partners/${data.slug}`}
                 />
                 <script type="application/ld+json">
                     {JSON.stringify(schemaData)}

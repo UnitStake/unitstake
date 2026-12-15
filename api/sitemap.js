@@ -23,7 +23,10 @@ export default async function handler(req, res) {
                 tablesDB.listRows({
                     databaseId: process.env.VITE_APPWRITE_DATABASE_ID,
                     tableId: process.env.VITE_APPWRITE_TABLE_ID_PLATFORMS,
-                    queries: [Query.limit(1000)],
+                    queries: [
+                        Query.equal('is_published', true),
+                        Query.limit(1000),
+                    ],
                 }),
                 tablesDB.listRows({
                     databaseId: process.env.VITE_APPWRITE_DATABASE_ID,
@@ -46,7 +49,7 @@ export default async function handler(req, res) {
         const staticPages = [
             '',
             '/projects',
-            '/platforms',
+            '/partners',
             '/for-asset-owners',
             '/insights',
             '/academy',
@@ -70,7 +73,7 @@ export default async function handler(req, res) {
             .map(
                 (platform) => `
   <url>
-    <loc>${DOMAIN}/platforms/${platform.slug}</loc>
+    <loc>${DOMAIN}/partners/${platform.slug}</loc>
     <lastmod>${new Date(platform.$updatedAt).toISOString()}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
