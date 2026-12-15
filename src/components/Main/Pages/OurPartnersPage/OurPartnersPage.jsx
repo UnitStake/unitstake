@@ -73,8 +73,8 @@ import partnershipIllustration from '../../../../assets/images/partnerPageImages
 const partnerStats = [
     {
         id: 1,
-        title: '$660M+',
-        text: 'Total Tokenized Value',
+        title: '',
+        text: 'Total Tokenized Asset Volume',
         icon: statsIcon1,
     },
     {
@@ -543,7 +543,13 @@ const OurPartnersPage = () => {
                                     className={classes.statsItem}
                                 >
                                     <img src={item.icon} alt={item.text} />
-                                    <h4>{item.title}</h4>
+                                    <h4>
+                                        {item.id === 1
+                                            ? data.assets
+                                                ? `${foundFirstCurrencySymbol(data.platform_currency)}${formatAssetLabel(data.assets)} ${foundSecondCurrencySymbol(data.platform_currency)}`.trim()
+                                                : '—'
+                                            : item.title}
+                                    </h4>
                                     <p>{item.text}</p>
                                 </div>
                             ))}

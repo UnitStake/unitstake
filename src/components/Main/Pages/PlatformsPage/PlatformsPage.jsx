@@ -273,8 +273,8 @@ const PlatformsPage = () => {
                     <div className="wrapper">
                         <h2>Partners</h2>
                         <p>
-                            Explore platforms across real-world assets,
-                            tokenized products
+                            Explore UnitStake partners across real-world asset
+                            tokenization
                         </p>
                     </div>
                 </section>
