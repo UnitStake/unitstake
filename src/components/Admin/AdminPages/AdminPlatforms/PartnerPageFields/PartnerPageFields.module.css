@@ -1,0 +1,46 @@
+.wide {
+    grid-column: 1 / -1;
+}
+
+.textarea {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #00000017;
+    border-radius: 8px;
+    background-color: #fafafa;
+    font-family: inherit;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: -0.08px;
+    color: #6b6b6b;
+    resize: vertical;
+}
+
+.textarea::placeholder {
+    color: #aaa;
+}
+
+.hint {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #aaa;
+}
+
+.intro {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #6b6b6b;
+}
+
+.removeImage {
+    align-self: flex-start;
+    padding: 0;
+    border: none;
+    background: none;
+    font-size: 12px;
+    color: #d34329;
+    cursor: pointer;
+}

@@ -16,6 +16,11 @@ import upLoadIcon from '../../../../../assets/images/icons/upload.svg';
 import imageIcon from '../../../../../assets/images/icons/imageIcon.svg';
 import deleteIcon from '../../../../../assets/images/icons/delete.svg';
 import removeIcon from '../../../../../assets/images/icons/remove.svg';
+import PartnerPageFields from '../PartnerPageFields/PartnerPageFields';
+import {
+    EMPTY_PARTNER_PAGE,
+    partnerPageToRow,
+} from '../PartnerPageFields/partnerPage';
 
 const AdminPlatformAdd = () => {
     const navigate = useNavigate();
@@ -42,6 +47,9 @@ const AdminPlatformAdd = () => {
     const [platformCurrency, setPlatformCurrency] = useState('');
 
     const [draggedIndex, setDraggedIndex] = useState(null);
+
+    const [partnerPage, setPartnerPage] = useState(EMPTY_PARTNER_PAGE);
+    const [partnershipImageFile, setPartnershipImageFile] = useState(null);
 
     useEffect(() => {
         const fetchCategoriesData = async () => {
@@ -274,6 +282,10 @@ const AdminPlatformAdd = () => {
                 investor_type: selectedInvestorTypes,
                 slug: slug,
                 platform_currency: platformCurrency,
+                ...(await partnerPageToRow(
+                    partnerPage,
+                    partnershipImageFile,
+                )),
             };
 
             await tablesDB.createRow({
@@ -496,7 +508,7 @@ const AdminPlatformAdd = () => {
                     </div>
 
                     <div className={classes.addPlatformFormIdentityField}>
-                        <label htmlFor="platformUrl">URL Slug</label>
+                        <label htmlFor="platformUrl">Partner Website URL</label>
                         <input
                             type="text"
                             id="platformUrl"
@@ -535,9 +547,18 @@ const AdminPlatformAdd = () => {
                     </div>
                 </div>
 
+                <PartnerPageFields
+                    classes={classes}
+                    partnerName={name}
+                    fields={partnerPage}
+                    setFields={setPartnerPage}
+                    imageFile={partnershipImageFile}
+                    setImageFile={setPartnershipImageFile}
+                />
+
                 <div className={classes.addPlatformFormContent}>
                     <h3 className={classes.addPlatformFormHeader}>
-                        Content Blocks
+                        Additional Content Blocks (shown in About the Partner)
                     </h3>
                     <div className={classes.addPlatformFormContentBlocks}>
                         <div className={classes.addPlatformFormBlocksList}>
