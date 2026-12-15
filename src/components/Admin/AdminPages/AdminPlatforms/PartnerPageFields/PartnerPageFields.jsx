@@ -29,7 +29,8 @@ const PartnerPageFields = ({
         </div>
     );
 
-    const name = partnerName?.trim() || '{Partner Name}';
+    const name =
+        fields.short_name?.trim() || partnerName?.trim() || '{Partner Name}';
 
     return (
         <>
@@ -92,6 +93,24 @@ const PartnerPageFields = ({
                 the partner name). If the text is empty, the block is hidden.
             </p>
             <div className={classes.addPlatformFormIdentity}>
+                <div className={classes.addPlatformFormIdentityField}>
+                    <label htmlFor="pp-short_name">
+                        Short Name for the Title
+                    </label>
+                    <input
+                        type="text"
+                        id="pp-short_name"
+                        placeholder="Brickken"
+                        value={fields.short_name}
+                        onChange={update('short_name')}
+                    />
+                    <span className={own.hint}>
+                        Optional. Use it when the partner name is long, e.g.
+                        «Brickken Partners» → «Brickken». If empty, the partner
+                        name is used.
+                    </span>
+                </div>
+                <div />
                 {textArea('partnership_text', 'Partnership Text', null, 4)}
                 <div className={classes.addPlatformFormIdentityFieldImage}>
                     <p>Partnership Image</p>

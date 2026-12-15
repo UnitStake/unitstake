@@ -350,6 +350,7 @@ const OurPartnersPage = () => {
         .filter((item) => item.text);
 
     const partnershipText = (data.partnership_text || '').trim();
+    const partnershipName = (data.short_name || data.name || '').trim();
 
     const schemaData = {
         '@context': 'https://schema.org',
@@ -613,7 +614,10 @@ const OurPartnersPage = () => {
                         {partnershipText && (
                             <div className={classes.partnership}>
                                 <div className={classes.partnershipTxt}>
-                                    <h2>UnitStake × {data.name} Partnership</h2>
+                                    <h2>
+                                        UnitStake × {partnershipName}{' '}
+                                        Partnership
+                                    </h2>
                                     {splitParagraphs(partnershipText).map(
                                         (paragraph, index) => (
                                             <p key={index}>{paragraph}</p>
@@ -624,7 +628,7 @@ const OurPartnersPage = () => {
                                     <img
                                         className={classes.partnershipImg}
                                         src={data.partnership_image_url}
-                                        alt={`UnitStake × ${data.name} Partnership`}
+                                        alt={`UnitStake × ${partnershipName} Partnership`}
                                     />
                                 ) : (
                                     <img

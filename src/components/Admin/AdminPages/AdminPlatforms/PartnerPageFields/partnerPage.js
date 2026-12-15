@@ -9,6 +9,7 @@ export const EMPTY_PARTNER_PAGE = {
     vision: '',
     core_values: '',
     ethos: '',
+    short_name: '',
     partnership_text: '',
     partnership_image_url: '',
 };
