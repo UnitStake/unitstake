@@ -15,6 +15,12 @@ import upLoadIcon from '../../../../../assets/images/icons/upload.svg';
 import imageIcon from '../../../../../assets/images/icons/imageIcon.svg';
 import deleteIcon from '../../../../../assets/images/icons/delete.svg';
 import removeIcon from '../../../../../assets/images/icons/remove.svg';
+import PartnerPageFields from '../PartnerPageFields/PartnerPageFields';
+import {
+    EMPTY_PARTNER_PAGE,
+    partnerPageFromRow,
+    partnerPageToRow,
+} from '../PartnerPageFields/partnerPage';
 
 const AdminPlatformEdit = () => {
     const { id: platformId } = useParams();
@@ -46,6 +52,9 @@ const AdminPlatformEdit = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [draggedIndex, setDraggedIndex] = useState(null);
+
+    const [partnerPage, setPartnerPage] = useState(EMPTY_PARTNER_PAGE);
+    const [partnershipImageFile, setPartnershipImageFile] = useState(null);
 
     useEffect(() => {
         const fetchInitialData = async () => {
@@ -85,6 +94,7 @@ const AdminPlatformEdit = () => {
                 setSelectedTypes(data.filters || []);
                 setSelectedInvestorTypes(data.investor_type || []);
                 setPlatformCurrency(data.platform_currency || '');
+                setPartnerPage(partnerPageFromRow(data));
 
                 if (data.jurisdiction) {
                     setJurisdiction(
@@ -340,6 +350,10 @@ const AdminPlatformEdit = () => {
                 filters: selectedTypes,
                 investor_type: selectedInvestorTypes,
                 platform_currency: platformCurrency,
+                ...(await partnerPageToRow(
+                    partnerPage,
+                    partnershipImageFile,
+                )),
             };
 
             await tablesDB.updateRow({
@@ -567,7 +581,7 @@ const AdminPlatformEdit = () => {
                     </div>
 
                     <div className={classes.addPlatformFormIdentityField}>
-                        <label htmlFor="platformUrl">URL Slug</label>
+                        <label htmlFor="platformUrl">Partner Website URL</label>
                         <input
                             type="text"
                             id="platformUrl"
@@ -613,9 +627,18 @@ const AdminPlatformEdit = () => {
                     </div>
                 </div>
 
+                <PartnerPageFields
+                    classes={classes}
+                    partnerName={name}
+                    fields={partnerPage}
+                    setFields={setPartnerPage}
+                    imageFile={partnershipImageFile}
+                    setImageFile={setPartnershipImageFile}
+                />
+
                 <div className={classes.addPlatformFormContent}>
                     <h3 className={classes.addPlatformFormHeader}>
-                        Content Blocks
+                        Additional Content Blocks (shown in About the Partner)
                     </h3>
                     <div className={classes.addPlatformFormContentBlocks}>
                         <div className={classes.addPlatformFormBlocksList}>

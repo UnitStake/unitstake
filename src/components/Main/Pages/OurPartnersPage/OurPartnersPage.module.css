@@ -876,6 +876,20 @@
     padding-left: 40px;
 }
 
+.partnershipImg {
+    flex-shrink: 0;
+    width: 40%;
+    max-width: 544px;
+    max-height: 320px;
+    object-fit: contain;
+}
+
+.aboutPartnerBlocks {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
 .partnershipTxt h2 {
     font-weight: 600;
     font-size: 40px;

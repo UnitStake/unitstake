@@ -26,7 +26,6 @@ import twitterIcon from '../../../../assets/images/icons/twitter.svg';
 import shareBtnCopyIcon from '../../../../assets/images/icons/shareBtnCopy.svg';
 import verifeidIcon from '../../../../assets/images/icons/verifeid.svg';
 import locationMarkIcon from '../../../../assets/images/icons/locationMark.svg';
-import ReadMoreSection from '../../../ReadMoreText/ReadMoreText';
 
 const linkIcon = (
     <svg
@@ -70,59 +69,18 @@ import statsIcon7 from '../../../../assets/images/partnerPageImages/ourPartnersP
 import statsIcon8 from '../../../../assets/images/partnerPageImages/ourPartnersPage/icon8.svg';
 import partnershipIllustration from '../../../../assets/images/partnerPageImages/ourPartnersPage/partnershipIllustration.png';
 
-const partnerStats = [
-    {
-        id: 1,
-        title: '',
-        text: 'Total Tokenized Asset Volume',
-        icon: statsIcon1,
-    },
-    {
-        id: 2,
-        title: '150+',
-        text: 'Clients',
-        icon: statsIcon2,
-    },
-    {
-        id: 3,
-        title: 'Spain, USA',
-        text: 'Jurisdiction',
-        icon: statsIcon3,
-    },
-    {
-        id: 4,
-        title: 'Since 2020',
-        text: 'Operating',
-        icon: statsIcon4,
-    },
+const foundationFields = [
+    { key: 'mission', title: 'Mission', icon: statsIcon5 },
+    { key: 'vision', title: 'Vision', icon: statsIcon6 },
+    { key: 'core_values', title: 'Values', icon: statsIcon7 },
+    { key: 'ethos', title: 'Ethos', icon: statsIcon8 },
 ];
 
-const core = [
-    {
-        id: 1,
-        title: 'Mission',
-        text: 'Enable businesses and individuals to tokenize assets, expand investment access, and transform asset management.',
-        icon: statsIcon5,
-    },
-    {
-        id: 2,
-        title: 'Vision',
-        text: 'Build a global ecosystem for accessible digital asset ownership, driving innovation, transparency, and growth in finance.',
-        icon: statsIcon6,
-    },
-    {
-        id: 3,
-        title: 'Values',
-        text: 'Innovation, transparency, inclusivity, and excellence guide our technology, partnerships, and services.',
-        icon: statsIcon7,
-    },
-    {
-        id: 4,
-        title: 'Ethos',
-        text: 'Rooted in innovation, integrity, and empowerment, we champion accessible and transparent asset management.',
-        icon: statsIcon8,
-    },
-];
+const splitParagraphs = (text) =>
+    (text || '')
+        .split(/\n\s*\n/)
+        .map((part) => part.trim())
+        .filter(Boolean);
 
 const OurPartnersPage = () => {
     const { id: platformSlug } = useParams();
@@ -130,6 +88,7 @@ const OurPartnersPage = () => {
 
     const [data, setData] = useState({});
     const [projects, setProjects] = useState([]);
+    const [projectsTotal, setProjectsTotal] = useState(0);
     const [team, setTeam] = useState([]);
     const [copied, setCopied] = useState(false);
 
@@ -142,8 +101,16 @@ const OurPartnersPage = () => {
                 const response = await tablesDB.listRows({
                     databaseId: DATABASE_ID,
                     tableId: TABLE_ID_PLATFORMS,
-                    queries: [Query.equal('slug', platformSlug)],
+                    queries: [
+                        Query.equal('slug', platformSlug),
+                        Query.equal('is_published', true),
+                    ],
                 });
+
+                if (!response.rows.length) {
+                    navigate('/partners', { replace: true });
+                    return;
+                }
 
                 const responseProjects = await tablesDB.listRows({
                     databaseId: DATABASE_ID,
@@ -164,6 +131,7 @@ const OurPartnersPage = () => {
 
                 setData(response.rows[0]);
                 setProjects(responseProjects.rows);
+                setProjectsTotal(responseProjects.total || 0);
                 setTeam(responseTeam.rows);
             } catch (error) {
                 console.error('Error fetching platform data:', error);
@@ -337,6 +305,53 @@ const OurPartnersPage = () => {
         }
     };
 
+    const assetsLabel = data.assets
+        ? `${foundFirstCurrencySymbol(data.platform_currency)}${formatAssetLabel(data.assets)} ${foundSecondCurrencySymbol(data.platform_currency)}`.trim()
+        : '—';
+
+    // Clients is filled in the admin; without it the number of projects is shown.
+    const clientsStat = data.clients
+        ? { title: data.clients, text: 'Clients' }
+        : {
+              title: data.total_projects || projectsTotal || '—',
+              text: 'Projects',
+          };
+
+    const partnerStats = [
+        {
+            id: 1,
+            title: assetsLabel,
+            text: 'Total Tokenized Asset Volume',
+            icon: statsIcon1,
+        },
+        { id: 2, ...clientsStat, icon: statsIcon2 },
+        {
+            id: 3,
+            title:
+                Array.isArray(data.jurisdiction) && data.jurisdiction.length
+                    ? data.jurisdiction.join(', ')
+                    : '—',
+            text: 'Jurisdiction',
+            icon: statsIcon3,
+        },
+        {
+            id: 4,
+            title: data.platform_age ? `Since ${data.platform_age}` : '—',
+            text: 'Operating',
+            icon: statsIcon4,
+        },
+    ];
+
+    const aboutParagraphs = splitParagraphs(data.about);
+    const hasAbout = aboutParagraphs.length > 0 || contentBlocks.length > 0;
+
+    const foundation = foundationFields
+        .map((item) => ({ ...item, text: (data[item.key] || '').trim() }))
+        .filter((item) => item.text);
+
+    const partnershipText = (data.partnership_text || '').trim();
+    const partnershipName = (data.short_name || data.name || '').trim();
+
     const schemaData = {
         '@context': 'https://schema.org',
         '@type': 'Organization',
@@ -353,9 +368,7 @@ const OurPartnersPage = () => {
         <>
             <Helmet>
                 <title>
-                    {data.name
-                        ? `${data.name} | UnitStake`
-                        : 'Partner Details'}
+                    {data.name ? `${data.name} | UnitStake` : 'Partner Details'}
                 </title>
                 <meta
                     name="description"
@@ -543,107 +556,90 @@ const OurPartnersPage = () => {
                                     className={classes.statsItem}
                                 >
                                     <img src={item.icon} alt={item.text} />
-                                    <h4>
-                                        {item.id === 1
-                                            ? data.assets
-                                                ? `${foundFirstCurrencySymbol(data.platform_currency)}${formatAssetLabel(data.assets)} ${foundSecondCurrencySymbol(data.platform_currency)}`.trim()
-                                                : '—'
-                                            : item.title}
-                                    </h4>
+                                    <h4>{item.title}</h4>
                                     <p>{item.text}</p>
                                 </div>
                             ))}
                         </div>
-                        <div className={classes.aboutPartner}>
-                            <h4>About the Partner</h4>
-                            <div className={classes.aboutPartnerTxt}>
-                                <p>
-                                    The leading institutional-grade software
-                                    provider enabling the compliant tokenization
-                                    and management of real-world assets (RWA).
-                                    Built for financial institutions, asset
-                                    managers, and regulated entities, the
-                                    platform digitizes financial instruments
-                                    such as equity, debt, private credit, bonds,
-                                    and funds, as well as tangible assets like
-                                    real estate, infrastructure, and
-                                    commodities.
-                                </p>
-                                <p>
-                                    Brickken offers a complete solution to
-                                    issue, manage, and operate tokenized assets
-                                    through a single, secure platform. Available
-                                    as a web app, white-label solution, or API,
-                                    it adapts to any business model or
-                                    technology stack, supporting regulated
-                                    environments, institutional use cases, and
-                                    platform-scale integrations.
-                                </p>
-                            </div>
-                        </div>
-                        <div className={classes.core}>
-                            <h4>Our Foundation</h4>
-                            <div className={classes.coreExpertise}>
-                                {core.map((item) => (
-                                    <div
-                                        key={item.id}
-                                        className={classes.coreItem}
-                                    >
-                                        <img src={item.icon} alt={item.text} />
-                                        <h5>{item.title}</h5>
-                                        <p>{item.text}</p>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                        <div className={classes.partnership}>
-                            <div className={classes.partnershipTxt}>
-                                <h2>UnitStake × Brickken Partnership</h2>
-                                <p>
-                                    A strategic collaboration that combines
-                                    Brickken’s tokenization infrastructure with
-                                    UnitStake’s market access, project
-                                    discovery, and structured presentation.
-                                </p>
-                            </div>
-                            <img
-                                src={partnershipIllustration}
-                                alt="Partnership Illustration"
-                            />
-                        </div>
-                    </div>
-                </section>
-                {/* <section className={classes.content}>
-                    <div className="wrapper">
-                        <div className={classes.contentContainer}>
-                            {sections.map((section, sIndex) => {
-                                if (!section.isCollapsible) {
-                                    return (
-                                        <div key={sIndex}>
+                        {hasAbout && (
+                            <div className={classes.aboutPartner}>
+                                <h4>About the Partner</h4>
+                                <div className={classes.aboutPartnerTxt}>
+                                    {aboutParagraphs.map((paragraph, index) => (
+                                        <p key={`about-${index}`}>
+                                            {paragraph}
+                                        </p>
+                                    ))}
+                                    {sections.map((section, sIndex) => (
+                                        <div
+                                            key={`block-${sIndex}`}
+                                            className={
+                                                classes.aboutPartnerBlocks
+                                            }
+                                        >
+                                            {section.titleBlock &&
+                                                renderBlock(
+                                                    section.titleBlock,
+                                                    'title',
+                                                )}
                                             {section.blocks.map(
                                                 (block, bIndex) =>
                                                     renderBlock(block, bIndex),
                                             )}
                                         </div>
-                                    );
-                                }
-
-                                return (
-                                    <ReadMoreSection key={sIndex} maxLines={10}>
-                                        {section.titleBlock &&
-                                            renderBlock(
-                                                section.titleBlock,
-                                                'title',
-                                            )}
-                                        {section.blocks.map((block, bIndex) =>
-                                            renderBlock(block, bIndex),
-                                        )}
-                                    </ReadMoreSection>
-                                );
-                            })}
-                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                        {foundation.length > 0 && (
+                            <div className={classes.core}>
+                                <h4>Our Foundation</h4>
+                                <div className={classes.coreExpertise}>
+                                    {foundation.map((item) => (
+                                        <div
+                                            key={item.key}
+                                            className={classes.coreItem}
+                                        >
+                                            <img
+                                                src={item.icon}
+                                                alt={item.title}
+                                            />
+                                            <h5>{item.title}</h5>
+                                            <p>{item.text}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                        {partnershipText && (
+                            <div className={classes.partnership}>
+                                <div className={classes.partnershipTxt}>
+                                    <h2>
+                                        UnitStake × {partnershipName}{' '}
+                                        Partnership
+                                    </h2>
+                                    {splitParagraphs(partnershipText).map(
+                                        (paragraph, index) => (
+                                            <p key={index}>{paragraph}</p>
+                                        ),
+                                    )}
+                                </div>
+                                {data.partnership_image_url ? (
+                                    <img
+                                        className={classes.partnershipImg}
+                                        src={data.partnership_image_url}
+                                        alt={`UnitStake × ${partnershipName} Partnership`}
+                                    />
+                                ) : (
+                                    <img
+                                        src={partnershipIllustration}
+                                        alt="Partnership Illustration"
+                                    />
+                                )}
+                            </div>
+                        )}
                     </div>
-                </section> */}
+                </section>
                 {projects.length > 0 && (
                     <section className={classes.projects}>
                         <div className="wrapper">
