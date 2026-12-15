@@ -6,10 +6,10 @@ import logo from '../../../assets/images/logo.svg';
 
 const NAV_ITEMS = [
     { to: '/admin', label: 'Dashboard', end: true },
-    { to: '/admin/platforms', label: 'Partners' },
+    { to: '/admin/partners', label: 'Partners' },
     { to: '/admin/projects', label: 'Projects' },
     { to: '/admin/categories', label: 'Categories' },
-    { to: '/admin/partners', label: 'Service Providers' },
+    { to: '/admin/service-providers', label: 'Service Providers' },
     { to: '/admin/news', label: 'News & Articles' },
     { to: '/admin/academy', label: 'Academy' },
     { to: '/admin/faq', label: 'FAQ' },

@@ -53,7 +53,7 @@ const AdminPlatforms = () => {
     }, [currentPage]);
 
     const editPlatform = (platformId) => {
-        navigate(`/admin/platforms/edit/${platformId}`);
+        navigate(`/admin/partners/edit/${platformId}`);
     };
 
     const deletePlatform = async (platformId) => {
@@ -98,7 +98,7 @@ const AdminPlatforms = () => {
         <div className={classes.adminPage}>
             <div className={classes.AdminHeader}>
                 <h2>Partners</h2>
-                <button onClick={() => navigate('/admin/platforms/add')}>
+                <button onClick={() => navigate('/admin/partners/add')}>
                     <img src={plusIcon} alt="plus" />
                     Add Partner
                 </button>

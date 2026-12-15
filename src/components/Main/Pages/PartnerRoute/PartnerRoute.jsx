@@ -18,3 +18,14 @@ export const OldServiceProviderRedirect = () => {
     const { id } = useParams();
     return <Navigate to={`/service-providers/${id}`} replace />;
 };
+
+// Old admin addresses of the Partners section (/admin/platforms/...).
+export const OldAdminPlatformRedirect = () => {
+    const { id } = useParams();
+    return (
+        <Navigate
+            to={id ? `/admin/partners/edit/${id}` : '/admin/partners'}
+            replace
+        />
+    );
+};

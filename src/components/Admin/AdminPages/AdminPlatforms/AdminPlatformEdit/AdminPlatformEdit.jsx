@@ -127,7 +127,7 @@ const AdminPlatformEdit = () => {
             } catch (error) {
                 console.error('Error fetching platform data:', error);
                 alert('Failed to load partner data.');
-                navigate('/admin/platforms');
+                navigate('/admin/partners');
             } finally {
                 setIsLoading(false);
             }
@@ -364,7 +364,7 @@ const AdminPlatformEdit = () => {
             });
 
             alert('Partner updated successfully!');
-            navigate('/admin/platforms');
+            navigate('/admin/partners');
         } catch (error) {
             console.error('Error updating platform:', error);
             alert(`Failed to update partner: ${error.message}`);
@@ -409,7 +409,7 @@ const AdminPlatformEdit = () => {
             <div className={classes.AdminHeader}>
                 <h2>Edit Partner</h2>
                 <button
-                    onClick={() => navigate('/admin/platforms')}
+                    onClick={() => navigate('/admin/partners')}
                     disabled={isSubmitting}
                 >
                     Back to Partners

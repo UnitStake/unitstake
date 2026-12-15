@@ -296,7 +296,7 @@ const AdminPlatformAdd = () => {
             });
 
             alert('Partner added successfully!');
-            navigate('/admin/platforms');
+            navigate('/admin/partners');
         } catch (error) {
             console.error('Error adding platform:', error);
             alert(`Failed to add partner: ${error.message}`);
@@ -333,7 +333,7 @@ const AdminPlatformAdd = () => {
             <div className={classes.AdminHeader}>
                 <h2>Add Partner</h2>
                 <button
-                    onClick={() => navigate('/admin/platforms')}
+                    onClick={() => navigate('/admin/partners')}
                     disabled={isSubmitting}
                 >
                     Back to Partners
