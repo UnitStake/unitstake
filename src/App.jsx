@@ -45,6 +45,7 @@ import {
     PartnerRoute,
     OldPlatformRedirect,
     OldServiceProviderRedirect,
+    OldAdminPlatformRedirect,
 } from './components/Main/Pages/PartnerRoute/PartnerRoute';
 
 import './App.css';
@@ -120,7 +121,7 @@ function App() {
                         }
                     >
                         <Route index element={<AdminDashboard />} />
-                        <Route path="platforms" element={<AdminPlatforms />} />
+                        <Route path="partners" element={<AdminPlatforms />} />
                         <Route path="projects" element={<AdminProjects />} />
                         <Route
                             path="categories"
@@ -136,12 +137,26 @@ function App() {
                         <Route path="teams" element={<AdminTeams />} />
                         <Route path="mail/:id" element={<AdminMail />} />
                         <Route
-                            path="platforms/add"
+                            path="partners/add"
                             element={<AdminPlatformAdd />}
                         />
                         <Route
-                            path="platforms/edit/:id"
+                            path="partners/edit/:id"
                             element={<AdminPlatformEdit />}
+                        />
+                        <Route
+                            path="platforms"
+                            element={<OldAdminPlatformRedirect />}
+                        />
+                        <Route
+                            path="platforms/add"
+                            element={
+                                <Navigate to="/admin/partners/add" replace />
+                            }
+                        />
+                        <Route
+                            path="platforms/edit/:id"
+                            element={<OldAdminPlatformRedirect />}
                         />
                         <Route
                             path="projects/add"
