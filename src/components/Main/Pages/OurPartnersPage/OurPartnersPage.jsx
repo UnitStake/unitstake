@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import {
     tablesDB,
     DATABASE_ID,
@@ -27,6 +27,13 @@ import twitterIcon from '../../../../assets/images/icons/twitter.svg';
 import shareBtnCopyIcon from '../../../../assets/images/icons/shareBtnCopy.svg';
 import verifeidIcon from '../../../../assets/images/icons/verifeid.svg';
 import locationMarkIcon from '../../../../assets/images/icons/locationMark.svg';
+
+// The secret link token is compared exactly; short or empty tokens never match.
+const isValidPreviewToken = (given, stored) =>
+    typeof stored === 'string' &&
+    stored.length >= 24 &&
+    given.length === stored.length &&
+    given === stored;
 
 const linkIcon = (
     <svg
@@ -85,6 +92,8 @@ const splitParagraphs = (text) =>
 
 const OurPartnersPage = () => {
     const { id: platformSlug } = useParams();
+    const [searchParams] = useSearchParams();
+    const previewToken = searchParams.get('preview') || '';
     const navigate = useNavigate();
 
     const [data, setData] = useState({});
@@ -92,7 +101,9 @@ const OurPartnersPage = () => {
     const [projectsTotal, setProjectsTotal] = useState(0);
     const [team, setTeam] = useState([]);
     const [copied, setCopied] = useState(false);
-    const [isDraft, setIsDraft] = useState(false);
+    // null for a published partner; 'admin' when a signed-in admin views an
+    // unpublished partner; 'share' when it is opened with its secret ?preview link.
+    const [draftMode, setDraftMode] = useState(null);
 
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [targetUrl, setTargetUrl] = useState('');
@@ -112,15 +123,21 @@ const OurPartnersPage = () => {
                     return;
                 }
 
-                // An unpublished partner is shown only to someone signed in
-                // to the admin, as a draft preview; everyone else goes to the list.
-                const draft = !row.is_published;
-                if (draft) {
-                    try {
-                        await account.get();
-                    } catch {
-                        navigate('/partners', { replace: true });
-                        return;
+                // An unpublished partner is shown only with its secret share
+                // link (?preview=<token>) or to someone signed in to the admin;
+                // everyone else goes to the list.
+                let mode = null;
+                if (!row.is_published) {
+                    if (isValidPreviewToken(previewToken, row.preview_token)) {
+                        mode = 'share';
+                    } else {
+                        try {
+                            await account.get();
+                            mode = 'admin';
+                        } catch {
+                            navigate('/partners', { replace: true });
+                            return;
+                        }
                     }
                 }
 
@@ -141,7 +158,7 @@ const OurPartnersPage = () => {
                     queries: [Query.equal('platform_id', response.rows[0].$id)],
                 });
 
-                setIsDraft(draft);
+                setDraftMode(mode);
                 setData(row);
                 setProjects(responseProjects.rows);
                 setProjectsTotal(responseProjects.total || 0);
@@ -153,7 +170,7 @@ const OurPartnersPage = () => {
             }
         };
         fetchPlatformData();
-    }, [platformSlug, navigate]);
+    }, [platformSlug, previewToken, navigate]);
 
     const dateFormatter = (dateString) => {
         const date = new Date(dateString);
@@ -164,12 +181,13 @@ const OurPartnersPage = () => {
         });
     };
 
-    const shareUrl = encodeURIComponent(
-        typeof window !== 'undefined' ? window.location.href : '',
-    );
+    // Share buttons always use the clean address: a secret ?preview link must
+    // never leave the page through them.
+    const pageUrl = `https://unitstake.com/partners/${platformSlug}`;
+    const shareUrl = encodeURIComponent(pageUrl);
 
     const copyToClipboard = () => {
-        navigator.clipboard.writeText(window.location.href);
+        navigator.clipboard.writeText(pageUrl);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
     };
@@ -383,7 +401,9 @@ const OurPartnersPage = () => {
                 <title>
                     {data.name ? `${data.name} | UnitStake` : 'Partner Details'}
                 </title>
-                {isDraft && <meta name="robots" content="noindex, nofollow" />}
+                {draftMode && (
+                    <meta name="robots" content="noindex, nofollow" />
+                )}
                 <meta
                     name="description"
                     content={
@@ -422,9 +442,11 @@ const OurPartnersPage = () => {
                     {JSON.stringify(schemaData)}
                 </script>
             </Helmet>
-            {isDraft && (
+            {draftMode && (
                 <div className={classes.draftBanner} role="status">
-                    Draft — not published. Only visible to admins
+                    {draftMode === 'share'
+                        ? 'Preview for review — not published yet'
+                        : 'Draft — not published. Only visible to admins'}
                 </div>
             )}
             <main className={classes.platformPage}>

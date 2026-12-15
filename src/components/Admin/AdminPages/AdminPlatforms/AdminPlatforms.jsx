@@ -13,6 +13,8 @@ import {
     formatAssetLabel,
 } from '../../../../utils/helpers';
 
+import { copyShareLink, resetShareLink } from './PartnerPageFields/shareLink';
+import ShareNotice from './PartnerPageFields/ShareNotice';
 import editIcon from '../../../../assets/images/icons/edit.svg';
 import deleteIcon from '../../../../assets/images/icons/delete.svg';
 import plusIcon from '../../../../assets/images/icons/plus.svg';
@@ -51,6 +53,25 @@ const AdminPlatforms = () => {
 
         fetchPlatforms();
     }, [currentPage]);
+
+    const [shareResult, setShareResult] = useState(null);
+
+    const applyShareResult = (rowId, result) => {
+        if (!result) return;
+        setPlatforms((prev) =>
+            prev.map((p) =>
+                p.$id === rowId ? { ...p, preview_token: result.token } : p,
+            ),
+        );
+        setShareResult({ rowId, ...result });
+        if (result.copied) setTimeout(() => setShareResult(null), 3000);
+    };
+
+    const handleCopyShareLink = async (platform) =>
+        applyShareResult(platform.$id, await copyShareLink(platform));
+
+    const handleResetShareLink = async (platform) =>
+        applyShareResult(platform.$id, await resetShareLink(platform));
 
     const editPlatform = (platformId) => {
         navigate(`/admin/partners/edit/${platformId}`);
@@ -164,6 +185,31 @@ const AdminPlatforms = () => {
                                 >
                                     Preview
                                 </a>
+                                <button
+                                    type="button"
+                                    className={classes.platformsListShare}
+                                    onClick={() =>
+                                        handleCopyShareLink(platform)
+                                    }
+                                    title="Copy a secret link to this page for leads (works before publishing)"
+                                >
+                                    Copy share link
+                                </button>
+                                {platform.preview_token && (
+                                    <button
+                                        type="button"
+                                        className={classes.platformsListReset}
+                                        onClick={() =>
+                                            handleResetShareLink(platform)
+                                        }
+                                        title="Create a new share link; the old one stops working"
+                                    >
+                                        Reset link
+                                    </button>
+                                )}
+                                {shareResult?.rowId === platform.$id && (
+                                    <ShareNotice result={shareResult} />
+                                )}
                                 <button
                                     className={classes.platformsListEdit}
                                     onClick={() => editPlatform(platform.$id)}
