@@ -8,7 +8,6 @@ import logo from '../../../assets/images/logoWhite.svg';
 const MENU_ITEMS = [
     { to: '/projects', label: 'Projects' },
     { to: '/partners', label: 'Partners' },
-    { to: '/for-asset-owners', label: 'For Asset Owners' },
     { to: '/insights', label: 'Insights' },
     { to: '/academy', label: 'Academy' },
     { to: '/about-us', label: 'About Us' },
@@ -57,6 +56,15 @@ const Header = () => {
                                     </li>
                                 ))}
                                 <li className={classes.toContactsLink}>
+                                    <NavLink
+                                        to="/for-asset-owners?from=header"
+                                        className={classes.mainMenuLink}
+                                        onClick={openMobileMenu}
+                                    >
+                                        LIST YOUR ASSET
+                                    </NavLink>
+                                </li>
+                                <li className={classes.toContactsLink}>
                                     <HashLink
                                         to="/#subscriptionForm"
                                         smooth
@@ -89,6 +97,13 @@ const Header = () => {
                             <div className={classes.burgerLine3}></div>
                         </div>
                     </div>
+                    <div className={classes.headerBtns}>
+                    <NavLink
+                        to="/for-asset-owners?from=header"
+                        className={classes.btnListAsset}
+                    >
+                        LIST YOUR ASSET
+                    </NavLink>
                     <HashLink
                         to="/#subscriptionForm"
                         smooth
@@ -104,6 +119,7 @@ const Header = () => {
                     >
                         STAY UPDATED
                     </HashLink>
+                    </div>
                 </div>
             </div>
         </header>

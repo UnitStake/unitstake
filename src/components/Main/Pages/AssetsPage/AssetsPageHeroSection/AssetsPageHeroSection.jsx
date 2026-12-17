@@ -1,11 +1,11 @@
-import { useNavigate } from 'react-router-dom';
+import { useLeadNavigate } from '../../../../../utils/leadLink';
 import classes from './AssetsPageHeroSection.module.css';
 
 import graphics from '../../../../../assets/images/mainPageImages/heroSectionImg.png';
 import ChecklistUnitStake from '../../../../../assets/documents/Checklist_UnitStake.pdf';
 
 const AssetsPageHeroSection = () => {
-    const navigate = useNavigate();
+    const toLead = useLeadNavigate('for-asset-owners');
     return (
         <section className={classes.heroSection}>
             <div className="wrapper">
@@ -22,7 +22,7 @@ const AssetsPageHeroSection = () => {
                         <div className={classes.heroSectionBtns}>
                             <button
                                 className={classes.heroSectionBtnProjects}
-                                onClick={() => navigate('/contact-us')}
+                                onClick={() => toLead('listing')}
                             >
                                 Submit Your Project
                             </button>

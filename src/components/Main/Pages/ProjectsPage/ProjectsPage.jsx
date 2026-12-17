@@ -14,6 +14,7 @@ import {
     formatAssetLabel,
 } from '../../../../utils/helpers';
 
+import OwnerCta from '../../OwnerCta/OwnerCta';
 import classes from './ProjectsPage.module.css';
 import verifeidIcon from '../../../../assets/images/icons/verifeid.svg';
 
@@ -846,6 +847,7 @@ const ProjectsPage = () => {
                                                     className={
                                                         classes.projectVerified
                                                     }
+                                                    title="Independently reviewed by UnitStake: legal, financials, team KYC, reputation and tech. Asset owners can apply for verification on the Verified page."
                                                 >
                                                     <div className="verifeidBox">
                                                         <img
@@ -1109,6 +1111,7 @@ const ProjectsPage = () => {
                         )}
                     </div>
                 </section>
+                <OwnerCta from="projects" />
             </main>
         </>
     );

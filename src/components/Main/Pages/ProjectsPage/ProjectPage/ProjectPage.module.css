@@ -947,3 +947,16 @@ aside {
         max-width: 35ch;
     }
 }
+
+.verifiedLink {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 140%;
+    color: #d34329;
+    text-decoration: none;
+}
+
+.verifiedLink:hover {
+    text-decoration: underline;
+}

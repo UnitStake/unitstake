@@ -144,10 +144,10 @@ export const sendToHubSpot = (formKey, fields) => {
 };
 
 // GA4 key event for a successful lead (GA4 is loaded by gtag in index.html).
-export const trackLead = (formName) => {
+export const trackLead = (formName, params = {}) => {
     try {
         if (typeof window.gtag === 'function') {
-            window.gtag('event', 'generate_lead', { form_name: formName });
+            window.gtag('event', 'generate_lead', { form_name: formName, ...params });
         }
     } catch {
         /* ignore */

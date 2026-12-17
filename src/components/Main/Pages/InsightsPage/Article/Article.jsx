@@ -12,6 +12,7 @@ import ArticleFaq from './ArticleFaq/ArticleFaq';
 import MainPageForm from '../../MainPage/MainPageForm/MainPageForm';
 import ReadNext from './ReadNext/ReadNext';
 
+import OwnerCta from '../../../OwnerCta/OwnerCta';
 import classes from './Article.module.css';
 
 import linkedinIcon from '../../../../../assets/images/icons/linkedin.svg';
@@ -366,6 +367,10 @@ const Article = () => {
                         </div>
                     </div>
                 </section>
+                <OwnerCta
+                    from="article"
+                    text="Own a real-world asset? Present your project to the UnitStake investor community."
+                />
                 <div className={classes.darkBg}>
                     <MainPageForm />
                     <ReadNext articleSlug={articleSlug} />

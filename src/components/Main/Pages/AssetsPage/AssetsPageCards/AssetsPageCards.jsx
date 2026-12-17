@@ -1,11 +1,11 @@
-import { useNavigate } from 'react-router-dom';
+import { useLeadNavigate } from '../../../../../utils/leadLink';
 import classes from './AssetsPageCards.module.css';
 
 import imgCard1 from '../../../../../assets/images/assetsPageImages/AssetsPageCard1.png';
 import imgCard2 from '../../../../../assets/images/assetsPageImages/AssetsPageCard2.png';
 
 const AssetsPageCards = () => {
-    const navigate = useNavigate();
+    const toLead = useLeadNavigate('for-asset-owners');
     return (
         <section className={`sectionMarginTop ${classes.cards}`}>
             <div className="wrapper">
@@ -25,7 +25,7 @@ const AssetsPageCards = () => {
                                 position your project within a growing
                                 ecosystem.
                             </h6>
-                            <button onClick={() => navigate('/contact-us')}>
+                            <button onClick={() => toLead('listing')}>
                                 Apply for Listing
                             </button>
                         </div>
@@ -46,7 +46,7 @@ const AssetsPageCards = () => {
                                 Powered by tokenization, blockchain and smart
                                 contract technology.
                             </h6>
-                            <button onClick={() => navigate('/contact-us')}>
+                            <button onClick={() => toLead('platform')}>
                                 Request Your Platform
                             </button>
                         </div>

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { tablesDB, DATABASE_ID, ID } from '../../../../lib/appwrite';
-import { useNavigate, NavLink } from 'react-router-dom';
+import { useNavigate, NavLink, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { sendToHubSpot, trackLead } from '../../../../lib/hubspot';
 
@@ -26,8 +26,17 @@ const arrowDown = (
 const TABLE_ID_CATEGORIES = 'categories';
 const TABLE_ID_FORM_MESSAGES = 'form_messages';
 
+// ?service= from the owner-funnel buttons pre-ticks "What would you like to do?".
+const SERVICE_OPTIONS = {
+    listing: 'Submit Asset to UnitStake Aggregator',
+    verification: 'Apply for Verification',
+    tokenization: 'Apply for Asset Tokenization',
+    platform: 'Apply for Asset Tokenization',
+};
+
 const ContactUs = () => {
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
     const [formData, setFormData] = useState({
         fullName: '',
         projectName: '',
@@ -40,7 +49,10 @@ const ContactUs = () => {
     const [selectedCategories, setSelectedCategories] = useState([]);
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
-    const [todoOptions, setTodoOptions] = useState([]);
+    const [todoOptions, setTodoOptions] = useState(() => {
+        const preset = SERVICE_OPTIONS[searchParams.get('service')];
+        return preset ? [preset] : [];
+    });
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState('');
@@ -166,10 +178,12 @@ const ContactUs = () => {
                 asset_type: selectedCategories,
                 requested_actions: todoOptions,
             });
-            trackLead('contact');
+            trackLead('contact', {
+                lead_service: searchParams.get('service') || '',
+                lead_from: searchParams.get('from') || '',
+            });
 
-            alert('Your message has been sent successfully!');
-            navigate('/for-asset-owners');
+            navigate('/thank-you');
 
             setFormData({
                 fullName: '',

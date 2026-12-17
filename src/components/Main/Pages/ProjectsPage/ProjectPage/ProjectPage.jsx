@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, NavLink } from 'react-router-dom';
 import {
     tablesDB,
     DATABASE_ID,
@@ -23,6 +23,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/thumbs';
 
+import OwnerCta from '../../../OwnerCta/OwnerCta';
 import classes from './ProjectPage.module.css';
 
 import linkedinIcon from '../../../../../assets/images/icons/linkedin.svg';
@@ -699,6 +700,13 @@ const ProjectPage = () => {
                                                 </div>
                                             </li>
                                         </ul>
+                                        <NavLink
+                                            to="/verified?from=project-page"
+                                            className={classes.verifiedLink}
+                                        >
+                                            What is Verified by UnitStake? Get
+                                            your project verified →
+                                        </NavLink>
                                     </div>
                                 )}
                                 <div className={classes.dealTerms}>
@@ -1140,6 +1148,7 @@ const ProjectPage = () => {
                         </div>
                     </div>
                 </section>
+                <OwnerCta from="project-page" />
                 <ExternalLink
                     isOpen={isModalOpen}
                     url={targetUrl}

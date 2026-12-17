@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useLeadNavigate } from '../../../../../utils/leadLink';
 import classes from './AssetsPageBuilt.module.css';
 
 import builtIcon1 from '../../../../../assets/images/assetsPageImages/AssetsPageBuiltIcon1.svg';
@@ -48,7 +48,7 @@ const builtBoxes = [
 ];
 
 const AssetsPageBuilt = () => {
-    const navigate = useNavigate();
+    const toLead = useLeadNavigate('for-asset-owners');
 
     return (
         <section className={`sectionMarginTop ${classes.built}`}>
@@ -81,7 +81,7 @@ const AssetsPageBuilt = () => {
                                 transparent and efficient way to manage project
                                 rights and communicate with your investors.
                             </p>
-                            <button onClick={() => navigate('/contact-us')}>
+                            <button onClick={() => toLead('tokenization')}>
                                 Start with Digital Ownership
                                 <svg
                                     width="24"

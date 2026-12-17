@@ -39,6 +39,7 @@ import LegalDisclaimer from './components/Main/Pages/LegalDisclaimer/LegalDiscla
 import TermOfServices from './components/Main/Pages/TermOfServices/TermOfServices';
 import ContactUs from './components/Main/Pages/ContactUs/ContactUs';
 import NotFound from './components/Main/Pages/NotFound/NotFound';
+import ThankYou from './components/Main/Pages/ThankYou/ThankYou';
 import CookieConsent from './components/CookieConsent/CookieConsent';
 import HubSpotTracker from './components/HubSpotTracker/HubSpotTracker';
 import {
@@ -98,6 +99,7 @@ function App() {
                         <Route path="about-us" element={<AboutUsPage />} />
                         <Route path="verified" element={<VerifiedPage />} />
                         <Route path="contact-us" element={<ContactUs />} />
+                        <Route path="thank-you" element={<ThankYou />} />
                         <Route
                             path="privacy-policy"
                             element={<PrivacyPolicy />}

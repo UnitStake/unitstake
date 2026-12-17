@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { useLeadNavigate } from '../../../../../utils/leadLink';
 import classes from './VerifiedPagePlatform.module.css';
 
 import platformCardImage1 from '../../../../../assets/images/verifiedPageImages/platformCardImage1.png';
@@ -6,6 +7,7 @@ import platformCardImage2 from '../../../../../assets/images/verifiedPageImages/
 
 const VerifiedPagePlatform = () => {
     const navigate = useNavigate();
+    const toLead = useLeadNavigate('verified');
 
     return (
         <section className={classes.platform}>
@@ -36,7 +38,7 @@ const VerifiedPagePlatform = () => {
                                 Present your project with structured, verified
                                 disclosures through UnitStake.
                             </p>
-                            <button onClick={() => navigate('/contact-us')}>
+                            <button onClick={() => toLead('verification')}>
                                 Submit Your Project for Verification
                             </button>
                         </div>

@@ -73,7 +73,7 @@ const HeroSection = () => {
                                 {svgArrow}
                             </NavLink>
                             <NavLink
-                                to="/for-asset-owners"
+                                to="/projects"
                                 className={classes.heroSectionLink}
                             >
                                 <span>Featured Opportunities</span>
