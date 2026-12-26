@@ -12,6 +12,7 @@ import handler, { generateSlug } from '../api/create-news.js';
 const TOKEN = 'test-token-0123456789-0123456789-abc';
 const OWNER = ['read("user:u1")', 'update("user:u1")', 'delete("user:u1")'];
 const ENV = {
+    VERCEL_ENV: 'production',
     NEWS_API_TOKEN: TOKEN,
     NEWS_APPWRITE_API_KEY: 'test-key',
     VITE_APPWRITE_PROJECT_ID: 'project',
@@ -101,7 +102,6 @@ beforeEach(() => {
     files = {};
     calls = [];
     failRow = hideRowOnce = false;
-    delete process.env.VERCEL_ENV;
     Object.assign(process.env, ENV);
 });
 
@@ -205,19 +205,34 @@ test('retry after a broken attempt reuses the uploaded cover', async () => {
     assert.equal(Object.keys(files).length, 1);
 });
 
-test('nothing works without the token, the keys, or outside production', async () => {
+test('nothing works without the token or the keys', async () => {
     assert.equal((await call(article(), { token: '' })).code, 401);
     assert.equal((await call(article(), { token: `${TOKEN}x` })).code, 401);
     assert.equal((await call(null, { method: 'GET' })).code, 405);
-    process.env.VERCEL_ENV = 'preview';
-    assert.equal((await call(article())).code, 503);
-    delete process.env.VERCEL_ENV;
     process.env.NEWS_API_TOKEN = 'short';
     assert.equal((await call(article(), { token: 'short' })).code, 503);
     for (const name of Object.keys(ENV)) {
         Object.assign(process.env, ENV);
         delete process.env[name];
         assert.equal((await call(article())).code, 503, name);
+    }
+    assert.deepEqual(calls, []);
+});
+
+test('only VERCEL_ENV=production works, and it is checked before the keys are read', async () => {
+    const realEnv = process.env;
+    try {
+        for (const value of [undefined, '', 'preview', 'development', 'Production', 'production ']) {
+            const read = [];
+            process.env = new Proxy(
+                { ...ENV, VERCEL_ENV: value },
+                { get: (env, name) => (read.push(name), env[name]) },
+            );
+            assert.equal((await call(article())).code, 503, String(value));
+            assert.deepEqual(read, ['VERCEL_ENV'], String(value));
+        }
+    } finally {
+        process.env = realEnv;
     }
     assert.deepEqual(calls, []);
 });

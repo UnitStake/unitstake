@@ -49,6 +49,8 @@ const isText = (value, max, min = 0) =>
     value.trim().length >= min;
 
 const readConfig = (env) => {
+    // Other builds may share the live database, so only production ever reads the keys
+    if (env.VERCEL_ENV !== 'production') return null;
     const config = {
         token: env.NEWS_API_TOKEN,
         key: env.NEWS_APPWRITE_API_KEY,
@@ -58,12 +60,10 @@ const readConfig = (env) => {
         categoriesId: env.VITE_APPWRITE_TABLE_ID_CATEGORIES,
         bucketId: env.VITE_APPWRITE_BUCKET_ID,
     };
-    // Preview builds may share the live database, so they never write
-    const isPreview = env.VERCEL_ENV && env.VERCEL_ENV !== 'production';
     const isReady =
         Object.values(config).every(Boolean) &&
         config.token.length >= MIN_TOKEN_LENGTH;
-    return isReady && !isPreview ? config : null;
+    return isReady ? config : null;
 };
 
 const hasToken = (req, token) => {
